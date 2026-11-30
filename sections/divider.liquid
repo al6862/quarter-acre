@@ -1,0 +1,22 @@
+<hr class="divider">
+
+{% stylesheet %}
+  .divider {
+    margin: 0;
+    border: none;
+    border-top: 0.6px solid var(--brown-14);
+  }
+  @media screen and (min-width: 990px) {
+    .divider {
+      margin: 0 var(--page-gutter);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Divider",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "presets": [{ "name": "Divider" }]
+}
+{% endschema %}

@@ -50,6 +50,7 @@
   --brown: #4D301B;
   --brown-70: #4D301BB2;
   --brown-10: #4D301B1A;
+  --brown-14: #4D301B24;
   --light-eggshell: #F9F5F0;
 
   --font-suisse-intl: "Suisse Int'l", helvetica, sans-serif;
@@ -60,6 +61,15 @@
   --color-background: var(--light-eggshell);
   --color-foreground: var(--dark-brown);
 }
+
+@media screen and (min-width: 990px) {
+  body[data-template="index"] main {
+    display: flex;
+    flex-direction: column;
+    gap: 3.75rem;
+  }
+}
+
 
 @media screen and (min-width: 990px) {
   :root {

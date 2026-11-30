@@ -1,0 +1,186 @@
+<split-slider class="split-slider">
+    <div class="split-slider__content">
+        <div class="split-slider__heading-group">
+            {% if section.settings.eyebrow != blank %}
+                <p class="split-slider__eyebrow">{{ section.settings.eyebrow }}</p>
+            {% endif %}
+            {% if section.settings.heading != blank %}
+                <h2 class="split-slider__heading">{{ section.settings.heading }}</h2>
+            {% endif %}
+        </div>
+        {% if section.settings.text != blank %}
+            <div class="split-slider__text">{{ section.settings.text }}</div>
+        {% endif %}
+    </div>
+
+    <div class="split-slider__media">
+        {% for block in section.blocks %}
+            <div class="split-slider__slide{% if forloop.first %} active{% endif %}" {{ block.shopify_attributes }}>
+                {% if block.settings.image != blank %}
+                    {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 48vw, 100vw' }}
+                {% endif %}
+                {% if block.settings.caption != blank %}
+                    <p class="split-slider__caption">{{ block.settings.caption }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+        {% if section.blocks.size > 1 %}
+            <div class="split-slider__controls">
+                <button class="split-slider__control" data-action="prev" aria-label="Previous slide">
+                    {{ 'arrow-left.svg' | inline_asset_content }}
+                </button>
+                <button class="split-slider__control" data-action="next" aria-label="Next slide">
+                    {{ 'arrow-right.svg' | inline_asset_content }}
+                </button>
+            </div>
+        {% endif %}
+    </div>
+</split-slider>
+
+{% stylesheet %}
+  .split-slider {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 3.125rem 0.875rem;
+  }
+  @media screen and (min-width: 990px) {
+    .split-slider {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 2.5rem;
+        padding: 0 2rem 0 3.75rem;
+    }
+  }
+
+  .split-slider__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  @media screen and (min-width: 990px) {
+    .split-slider__content {
+        flex: 0 1 31.625rem;
+        gap: 1.25rem;
+        padding-top: 1.25rem;
+    }
+  }
+  .split-slider__heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+    .split-slider__eyebrow {
+        color: var(--brown);
+        font-weight: 500;
+        font-size: 0.75rem;
+        line-height: 145%;
+        letter-spacing: 0.01em;
+    }
+    .split-slider__heading {
+        color: var(--brown);
+        font-weight: 400;
+        font-size: 1.625rem;
+        line-height: 128%;
+        letter-spacing: -0.03em;
+    }
+    @media screen and (min-width: 990px) {
+        .split-slider__heading {
+            font-size: 1.75rem;
+        }
+    }
+    .split-slider__text {
+        color: var(--brown-70);
+        font-weight: 400;
+        font-size: 1rem;
+        line-height: 150%;
+        letter-spacing: 0.01em;
+    }
+
+    .split-slider__media {
+        order: -1;
+        position: relative;
+        aspect-ratio: 374/400;
+        overflow: hidden;
+    }
+
+    @media screen and (min-width: 990px) {
+        .split-slider__media {
+            aspect-ratio: 688/735;
+            order: 0;
+            flex: 0 1 43rem;
+        }
+    }
+    .split-slider__slide:not(.active) {
+        display: none;
+    }
+    .split-slider__slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .split-slider__caption {
+        position: absolute;
+        left: 0.75rem;
+        bottom: 0.75rem;
+        /* padding: 0.1875rem 0.375rem; */
+        padding: 0.25rem 0.375rem 0.125rem;
+        background-color: var(--white);
+        color: var(--brown);
+        font-weight: 500;
+        font-size: 0.75rem;
+        line-height: 145%;
+        letter-spacing: 0.01em;
+    }
+    .split-slider__controls {
+        position: absolute;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        display: flex;
+        gap: 0.5rem;
+    }
+    .split-slider__control {
+        width: 1.5rem;
+        height: 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--white);
+        cursor: pointer;
+    }
+    @media screen and (min-width: 990px) {
+        .split-slider__caption {
+            left: 1.25rem;
+            bottom: 1.25rem;
+        }
+        .split-slider__controls {
+            right: 1.25rem;
+            bottom: 1.25rem;
+        }
+    }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+    "name": "Split Slider",
+    "disabled_on": { "groups": ["header", "footer"] },
+    "settings": [
+        {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Materials"},
+        {"type": "text", "id": "heading", "label": "Heading"},
+        {"type": "richtext", "id": "text", "label": "Text"}
+    ],
+    "blocks": [
+        {
+        "type": "slide",
+            "name": "Slide",
+            "settings": [
+                { "type": "image_picker", "id": "image", "label": "Image" },
+                { "type": "text", "id": "caption", "label": "Caption" }
+            ]
+        }
+    ],
+    "presets": [{ "name": "Split Slider" }]
+}
+
+{% endschema %}
