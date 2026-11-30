@@ -7,7 +7,7 @@
 <footer>
   <div class="footer__container">
     <div class="footer__desktop-content mobile-hidden">
-      <span class="footer__title big-title">Quarter Acre</span>
+      <span class="footer__title">Quarter Acre</span>
       {% if section.settings.list_id != blank %}
         <div class="footer__newsletter">
           <div class="footer__newsletter-heading rte">{{ section.settings.heading }}</div>
@@ -43,49 +43,24 @@
         </div>
       {% endif %}
 
-      {% if has_menus or section.settings.video != blank %}
+      {% if has_menus %}
         <div class="footer__menus">
-          {% if has_menus %}
-            {% for block in section.blocks %}
-              {% if block.type == 'menu' %}
-                <div class="footer__menu">
-                  {% if block.settings.header != blank %}
-                    <span>{{ block.settings.header }}</span>
-                  {% endif %}
-                  {% if block.settings.menu != blank %}
-                    <div class="footer__menu-links">
-                      {% for link in block.settings.menu.links %}
-                        {{ link.title | link_to: link.url }}
-                      {% endfor %}
-                    </div>
-                  {% endif %}
-                </div>
-              {% endif %}
-            {% endfor %}
-          {% endif %}
-          {% if section.settings.video != blank %}
-            <div class="footer__coop-video">
-              <svg
-                viewBox="0 0 100 100"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  id="circlePath"
-                  d="
-                    M 10, 50
-                    a 40,40 0 1,1 80,0
-                    40,40 0 1,1 -80,0
-                  "
-                />
-                <foreignObject height="100%" width="100%">{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, image_size: 300, loading: 'lazy' }}</foreignObject>
-                <text dy="-3%">
-                  <textPath startOffset="35" href="#circlePath" class="body">
-                    From our Quarter Acre
-                  </textPath>
-                </text>
-              </svg>
-            </div>
-          {% endif %}
+          {% for block in section.blocks %}
+            {% if block.type == 'menu' %}
+              <div class="footer__menu">
+                {% if block.settings.header != blank %}
+                  <span>{{ block.settings.header }}</span>
+                {% endif %}
+                {% if block.settings.menu != blank %}
+                  <div class="footer__menu-links">
+                    {% for link in block.settings.menu.links %}
+                      {{ link.title | link_to: link.url }}
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </div>
+            {% endif %}
+          {% endfor %}
         </div>
       {% endif %}
 
@@ -102,9 +77,7 @@
 
     <div class="footer__mobile-content desktop-hidden">
       <div class="footer__title-newsletter">
-        <div class="footer__title">
-          {{ 'icon-wordmark.svg' | inline_asset_content }}
-        </div>
+        <span class="footer__title">Quarter Acre</span>
         {% if section.settings.list_id != blank %}
           <div class="footer__newsletter">
             <div class="footer__newsletter-heading rte">{{ section.settings.heading }}</div>
@@ -168,34 +141,42 @@
 
 {% stylesheet %}
   footer {
-    padding: 2.5rem 1.25rem;
+    padding: 3.125rem 0.875rem;
+    border-top: 1px solid var(--brown-10);
+    color: var(--brown);
+    line-height: 145%;
+    letter-spacing: 0.01em;
   }
   @media screen and (min-width: 990px) {
     footer {
-      padding: 1.25rem 1.25rem;
+      padding: 3.75rem var(--page-gutter);
+      border-top: none;
     }
-  }
-
-  .footer__container {
-    border-top: 1px solid var(--light-brown-30);
-    padding: 0.75rem 0 0;
-  }
-  @media screen and (min-width: 990px) {
     .footer__container {
-      padding: 1.25rem 0 0;
+      border-top: 1px solid var(--brown-10);
+      padding-top: 2.5rem;
     }
   }
 
-  .footer__desktop-content {
-    display: grid;
-    grid-template-rows: repeat(2, min-content);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 1.25rem;
-    row-gap: 2rem;
+  .footer__title {
+    font-weight: 700;
+    line-height: 100%;
+    letter-spacing: -0.05em;
+  }
+  .footer__mobile-content .footer__title {
+    font-size: 15.68vw;
   }
   .footer__desktop-content .footer__title {
     grid-column: 1;
     grid-row: 1;
+    font-size: 3.7706rem;
+  }
+
+  .footer__desktop-content {
+    display: grid;
+    grid-template-columns: minmax(0, 690fr) minmax(0, 666fr);
+    column-gap: 1.25rem;
+    row-gap: 2.125rem;
   }
   .footer__desktop-content .footer__newsletter {
     grid-column: 1;
@@ -210,127 +191,195 @@
     grid-row: 2;
   }
 
+  .footer__mobile-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .footer__title-newsletter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 
   .footer__newsletter-heading {
-    margin-bottom: 3rem;
+    font-size: 0.8125rem;
+    margin-bottom: 2.75rem;
   }
   .footer__newsletter-eyebrow {
     display: block;
+    font-weight: 500;
+    font-size: 0.75rem;
     margin-bottom: 0.75rem;
   }
   .footer__newsletter-disclaimer {
     display: block;
     margin-top: 0.75rem;
+    color: var(--brown-70);
+    font-size: 0.6875rem;
+    line-height: 135%;
+  }
+  .footer__newsletter-form .klaviyo-form {
+    background-color: var(--brown-10) !important;
+    padding: 0.25rem 0.25rem 0.25rem 1.25rem !important;
+  }
+  .footer__newsletter-form .klaviyo-form > div {
+    min-height: 0 !important;
+  }
+  .footer__newsletter-form [data-testid="form-row"] {
+    align-items: center !important;
+  }
+  .footer__newsletter-form [data-testid="form-component"] {
+    padding: 0 !important;
+  }
+  .footer__newsletter-form [data-testid="form-component"]:first-child {
+    flex: 1 1 auto !important;
+  }
+  .footer__newsletter-form .klaviyo-emailinput input {
+    height: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: var(--brown) !important;
+    font-family: inherit !important;
+    font-weight: 500 !important;
+    font-size: 0.75rem !important;
+    line-height: 100% !important;
+    letter-spacing: 0.01em !important;
+  }
+  .footer__newsletter-form .klaviyo-emailinput input::placeholder {
+    color: var(--grey) !important;
+  }
+  .footer__newsletter-form .klaviyo-emailinput input:focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  .footer__newsletter-form .klaviyo-form * {
+    background-color: transparent !important;
+  }
+  .footer__newsletter-form .klaviyo-form-button {
+    width: 8.5rem !important;
+    height: 2.1875rem !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background-color: var(--white) !important;
+    color: var(--brown) !important;
+    font-family: inherit !important;
+    font-weight: 500 !important;
+    font-size: 0.8125rem !important;
+    line-height: 145% !important;
+    letter-spacing: 0.01em !important;
   }
   @media screen and (min-width: 990px) {
-    .footer__newsletter-heading {
-      max-width: 21rem;
+    .footer__newsletter {
+      border-top: 1px solid var(--brown-10);
+      padding-top: 0.75rem;
     }
-    .footer__newsletter-eyebrow {
-      max-width: 24rem;
-    }
+    .footer__newsletter-heading,
     .footer__newsletter-form {
-      max-width: 20rem;
-    }
-    .footer__newsletter-disclaimer {
-      max-width: 24rem;
+      max-width: 24.375rem;
     }
   }
 
   .footer__text-cols, .footer__menus {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 10.375rem));
     gap: 1.25rem;
+  }
+  .footer__menus {
+    justify-content: space-between;
   }
   @media screen and (min-width: 990px) {
     .footer__text-cols, .footer__menus {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  .footer__text-col, .footer__menu {
+  @media screen and (max-width: 989px) {
+    .footer__text-cols {
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--brown-10);
+    }
+  }
+
+  .footer__text-col {
     display: flex;
     flex-direction: column;
-    gap: 1.875rem;
-  }
-  .footer__text-col {
     justify-content: space-between;
+    gap: 1.875rem;
+    font-weight: 500;
+    font-size: 0.75rem;
+  }
+  .footer__text-col .rte {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .footer__text-col .rte > * {
+    margin-top: 0;
+  }
+  .footer__text-col .rte p + p {
+    font-weight: 400;
+    font-size: 0.8125rem;
+  }
+  @media screen and (min-width: 990px) {
+    .footer__text-col .rte {
+      gap: 0.5rem;
+    }
+  }
+
+  .footer__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    border-top: 1px solid var(--brown-10);
+    padding-top: 1.25rem;
+    font-weight: 500;
+    font-size: 0.75rem;
   }
   .footer__menu-links {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
     align-items: start;
-  }
-  .footer__menu {
-    border-top: 1px solid var(--light-brown-30);
-    padding-top: 0.75rem;
+    gap: 0.75rem;
+    font-weight: 400;
+    font-size: 0.8125rem;
   }
   @media screen and (min-width: 990px) {
-    .footer__newsletter {
-      border-top: 1px solid var(--light-brown-30);
+    .footer__menu {
+      gap: 1.375rem;
       padding-top: 0.75rem;
     }
-  }
-  @media screen and (max-width: 989px) {
-    .footer__text-cols {
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--light-brown-30);
+    .footer__menu-links {
+      gap: 0.375rem;
     }
   }
 
-  .footer__coop-video {
-    align-self: end;
-    grid-column: 3;
-    width: 68%;
-    margin-left: auto;
-  }
-  .footer__coop-video svg foreignObject {
-    padding: 10%;
-  }
-  .footer__coop-video svg foreignObject video {
-    border-radius: 50%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-  }
-  .footer__coop-video svg textPath {
-    font-size: 50%;
-    fill: var(--grey);
-    text-transform: uppercase;
-  }
-
-
-  .footer__mobile-content {
-    display: flex;
-    flex-direction: column;
-    gap: 3.75rem;
-  }
-  .footer__mobile-content .footer__title svg {
-    width: 100%;
-    height: auto;
-  }
-  .footer__mobile-social-links {
-    margin-top: 0.75rem;
-    display: flex;
-    gap: 2.5rem;
-  }
 
   .footer__policies-credits {
-    grid-column: 1 / span 2;
-    color: var(--light-brown-30);
-    border-top: 1px solid var(--light-brown-30);
-    padding-top: 0.75rem;
+    grid-column: 1 / -1;
     display: flex;
-    justify-content: space-between;
+    flex-direction: column;
+    gap: 1.25rem;
+    border-top: 1px solid var(--brown-10);
+    padding-top: 1.25rem;
+    color: var(--grey);
+    font-size: 0.6875rem;
+    line-height: 135%;
   }
   .footer__policies {
     display: flex;
-    gap: 1.25rem;
+    gap: 2rem;
   }
-
-  .footer__title-newsletter {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+  .footer__policies-credits span a {
+    text-decoration: underline;
+  }
+  @media screen and (min-width: 990px) {
+    .footer__policies-credits {
+      flex-direction: row;
+      justify-content: space-between;
+      margin-top: 2.375rem;
+    }
   }
 {% endstylesheet %}
 
