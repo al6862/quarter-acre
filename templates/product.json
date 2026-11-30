@@ -137,7 +137,36 @@
       "settings": {
         "eyebrow": "How it works",
         "heading": "The details that make keeping chickens easier.",
-        "image": "shopify://shop_images/run.png"
+        "image": "shopify://shop_images/run.png",
+        "front_label": "Front",
+        "back_label": "Back"
+      }
+    },
+    "split_slider_daily_care": {
+      "type": "split-slider",
+      "blocks": {
+        "slide_88UfBM": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6_1072b6fa-2e6b-41b2-b28a-94721ea8a69d.png",
+            "caption": ""
+          }
+        },
+        "slide_egg_collection": {
+          "type": "slide",
+          "settings": {
+            "caption": "Egg Collection"
+          }
+        }
+      },
+      "block_order": [
+        "slide_88UfBM",
+        "slide_egg_collection"
+      ],
+      "settings": {
+        "eyebrow": "Daily care",
+        "heading": "From egg collection to cleaning, the daily upkeep take a few minutes.",
+        "text": "<p>The nesting box opens from the outside, so you collect eggs without going into the run. The roof panel lifts off and the side panels open wide for cleaning, and the surfaces wipe down with soap and water. The pop door runs on a UHMWPE cord that does not rot, stretch or fray in the weather, and neodymium magnets hold it shut.</p>"
       }
     },
     "product_sticky_nav_k4hKeG": {
@@ -444,6 +473,7 @@
   "order": [
     "main",
     "hotspot_features_how",
+    "split_slider_daily_care",
     "product_sticky_nav_k4hKeG",
     "split_media_content_QR4QAX",
     "split_media_content_prfcyG",

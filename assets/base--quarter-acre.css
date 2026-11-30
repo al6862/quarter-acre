@@ -64,7 +64,7 @@
 }
 
 @media screen and (min-width: 990px) {
-  body[data-template="index"] main {
+  :is(body[data-template="index"], body[data-template="product"]) main {
     display: flex;
     flex-direction: column;
     gap: 3.75rem;
