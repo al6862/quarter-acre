@@ -581,3 +581,23 @@ class ProductGallery extends HTMLElement {
 }
 
 customElements.define('product-gallery', ProductGallery);
+
+class HotspotFeatures extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const viewButton = event.target.closest('[data-view-button]');
+      if (viewButton) {
+        this.dataset.view = viewButton.dataset.viewButton;
+        return;
+      }
+      const button = event.target.closest('[data-feature]');
+      if (!button) return;
+      this.querySelectorAll('[data-feature]').forEach((element) => {
+        element.classList.toggle('active', element.dataset.feature === button.dataset.feature);
+      });
+    });
+  }
+}
+
+customElements.define('hotspot-features', HotspotFeatures);

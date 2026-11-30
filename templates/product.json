@@ -96,6 +96,50 @@
         "shipping_note": "Expected to ship April 1, 2027"
       }
     },
+    "hotspot_features_how": {
+      "type": "hotspot-features",
+      "blocks": {
+        "feature_roof": {
+          "type": "feature",
+          "settings": {
+            "title": "Steep A-Frame Roof",
+            "text": "The steep pitch sheds rain and snow, keeping the nesting area dry through the seasons. Lift the roof panel for easy access to the entire coop."
+          }
+        },
+        "feature_vents": {
+          "type": "feature",
+          "settings": {
+            "title": "Vents",
+            "text": "Built-in ventilation keeps fresh air moving without leaving your hens exposed to the elements."
+          }
+        },
+        "feature_nesting": {
+          "type": "feature",
+          "settings": {
+            "title": "Nesting Boxes",
+            "text": "A quiet, sheltered place for laying, with easy access when it’s time to collect eggs."
+          }
+        },
+        "feature_panels": {
+          "type": "feature",
+          "settings": {
+            "title": "Large Access Panels",
+            "text": "Wide openings make it easy to reach in, clean up, check on your flock, and get to the places that matter."
+          }
+        }
+      },
+      "block_order": [
+        "feature_roof",
+        "feature_vents",
+        "feature_nesting",
+        "feature_panels"
+      ],
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "The details that make keeping chickens easier.",
+        "image": "shopify://shop_images/run.png"
+      }
+    },
     "product_sticky_nav_k4hKeG": {
       "type": "product-sticky-nav",
       "name": "Product Sticky Nav",
@@ -399,6 +443,7 @@
   },
   "order": [
     "main",
+    "hotspot_features_how",
     "product_sticky_nav_k4hKeG",
     "split_media_content_QR4QAX",
     "split_media_content_prfcyG",
