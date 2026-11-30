@@ -508,3 +508,21 @@ class SplitSlider extends HTMLElement {
 }
 
 customElements.define('split-slider', SplitSlider);
+
+class VideoPlayer extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', () => {
+      const video = this.querySelector('video');
+      if (video.paused) {
+        video.play();
+      } else {
+        video.pause();
+      }
+      this.classList.toggle('is-playing', !video.paused);
+    });
+    this.addEventListener('ended', () => this.classList.remove('is-playing'), true);
+  }
+}
+
+customElements.define('video-player', VideoPlayer);
