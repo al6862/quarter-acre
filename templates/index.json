@@ -139,6 +139,13 @@
         "eyebrow": "Why thermally modified wood",
         "heading": "The heat changes the wood all the way through. Nothing is painted on, so nothing wears."
       }
+    },
+    "video_nFNEm4": {
+      "type": "video",
+      "name": "Video",
+      "settings": {
+        "video": "shopify://files/videos/f344efca191445a7a51530c13b325c35.mp4"
+      }
     }
   },
   "order": [
@@ -146,6 +153,7 @@
     "product_grid_xfLn9C",
     "divider_6A7q3H",
     "split_slider_y9Hygh",
-    "feature_panel_U6NTYF"
+    "feature_panel_U6NTYF",
+    "video_nFNEm4"
   ]
 }
