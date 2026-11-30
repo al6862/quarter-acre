@@ -337,34 +337,6 @@ class FAQElement extends HTMLElement {
 
 customElements.define('faq-element', FAQElement);
 
-class StickyNav extends HTMLElement {
-  constructor() {
-    super();
-  }
-
-  connectedCallback() {
-    this.bindedHandleObserve = this.handleObserve.bind(this);
-    const options = {
-      rootMargin: "-54px 0px 0px 0px",
-    };
-
-    const observer = new IntersectionObserver(this.bindedHandleObserve, options);
-    observer.observe(document.querySelector('.main-product'));
-  }
-
-  handleObserve(entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        this.classList.remove('active');
-      } else {
-        this.classList.add('active');
-      }
-    });
-  }
-}
-
-customElements.define('sticky-nav', StickyNav);
-
 class IncludeRunModal extends HTMLElement {
   constructor() {
     super();
@@ -637,3 +609,21 @@ class SetupOptions extends HTMLElement {
 }
 
 customElements.define('setup-options', SetupOptions);
+
+class StickyCta extends HTMLElement {
+  connectedCallback() {
+    const mainButton = document.querySelector('.product__cta');
+    if (!mainButton) return;
+    this.observer = new IntersectionObserver(([entry]) => {
+      const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      this.classList.toggle('visible', scrolledPast);
+    });
+    this.observer.observe(mainButton);
+  }
+
+  disconnectedCallback() {
+    this.observer?.disconnect();
+  }
+}
+
+customElements.define('sticky-cta', StickyCta);
