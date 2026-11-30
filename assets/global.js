@@ -527,35 +527,7 @@ class VideoPlayer extends HTMLElement {
 
 customElements.define('video-player', VideoPlayer);
 
-class ReviewsCarousel extends HTMLElement {
-  constructor() {
-    super();
-    this.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-action]');
-      if (!button) return;
-      const track = this.querySelector('.reviews-carousel__track');
-      const direction = button.dataset.action === 'next' ? 1 : -1;
-      track.scrollBy({ left: direction * track.firstElementChild.offsetWidth, behavior: 'smooth' });
-    });
-  }
-}
 
-customElements.define('reviews-carousel', ReviewsCarousel);
-
-class MediaGallery extends HTMLElement {
-  constructor() {
-    super();
-    this.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-action]');
-      if (!button) return;
-      const track = this.querySelector('.media-gallery__slides');
-      const direction = button.dataset.action === 'next' ? 1 : -1;
-      track.scrollBy({ left: direction * track.firstElementChild.offsetWidth, behavior: 'smooth' });
-    });
-  }
-}
-
-customElements.define('media-gallery', MediaGallery);
 
 class ProductGallery extends HTMLElement {
   constructor() {
@@ -616,3 +588,52 @@ class TabbedImages extends HTMLElement {
 }
 
 customElements.define('tabbed-images', TabbedImages);
+
+class ScrollRow extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const track = this.querySelector('[data-track]');
+      const item = Array.from(track.children).find((child) => child.offsetWidth > 0);
+      const direction = button.dataset.action === 'next' ? 1 : -1;
+      track.scrollBy({ left: direction * item.offsetWidth, behavior: 'smooth' });
+    });
+  }
+}
+
+customElements.define('scroll-row', ScrollRow);
+
+class SetupOptions extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-option-value]');
+      if (!button) return;
+      const optionValue = CSS.escape(button.dataset.optionValue);
+      const input = document.querySelector(`.product__option-fieldset input[value="${optionValue}"]`);
+      if (input) input.click();
+    });
+    this.handleOptionChange = (event) => {
+      if (event.target.matches('.product__option-fieldset input')) this.select(event.target.value);
+    };
+  }
+
+  connectedCallback() {
+    document.addEventListener('change', this.handleOptionChange);
+  }
+
+  disconnectedCallback() {
+    document.removeEventListener('change', this.handleOptionChange);
+  }
+
+  select(optionValue) {
+    this.querySelectorAll('.setup-compare__tile').forEach((tile) => {
+      const button = tile.querySelector('[data-option-value]');
+      tile.classList.toggle('selected', button?.dataset.optionValue === optionValue);
+    });
+  }
+}
+
+customElements.define('setup-options', SetupOptions);
