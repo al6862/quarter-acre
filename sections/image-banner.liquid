@@ -1,0 +1,32 @@
+<div class="image-banner">
+  {% if section.settings.image != blank %}
+    {{ section.settings.image | image_url: width: 2752 | image_tag }}
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .image-banner {
+    margin: calc(var(--header-height) + 1.75rem) var(--page-gutter) 0;
+    aspect-ratio: 374 / 287;
+  }
+  @media screen and (min-width: 990px) {
+    .image-banner {
+      aspect-ratio: 1376 / 396.5;
+    }
+  }
+  .image-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Image Banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" }
+  ],
+  "presets": [{ "name": "Image Banner" }]
+}
+{% endschema %}

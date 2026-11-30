@@ -1,11 +1,138 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
-    "main": {
-      "type": "collection",
-      "settings": {}
+    "image_banner": {
+      "type": "image-banner",
+      "settings": {
+        "image": "shopify://shop_images/original_4a6a255a851fa344d2f5510107075c66_1_5367b298-0ce0-4096-987e-5677b9d91420.png"
+      }
+    },
+    "product_grid": {
+      "type": "product-grid",
+      "blocks": {
+        "product_fLVcnX": {
+          "type": "product",
+          "settings": {
+            "product": "the-chicken-coop",
+            "variant_title": "No Run",
+            "title": "The Chicken Coop",
+            "tagline": "For owners without a fenced yard"
+          }
+        },
+        "product_kjapGR": {
+          "type": "product",
+          "settings": {
+            "product": "the-chicken-coop",
+            "variant_title": "Include Run",
+            "title": "The Run",
+            "tagline": "For owners without a fenced yard"
+          }
+        },
+        "product_p4fenk": {
+          "type": "product",
+          "settings": {
+            "product": "the-run-extender",
+            "variant_title": "",
+            "title": "The Run Extender",
+            "tagline": "For owners without a fenced yard"
+          }
+        }
+      },
+      "block_order": [
+        "product_fLVcnX",
+        "product_kjapGR",
+        "product_p4fenk"
+      ],
+      "settings": {
+        "heading": "All Products",
+        "link_text": "",
+        "link_url": "",
+        "button_label": "Pre-Order",
+        "compare_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6.png",
+        "compare_heading": "Not sure which setup?",
+        "compare_text": "Compare run lengths, flock sizes and prices side by side.",
+        "compare_button_text": "Compare Setups",
+        "compare_button_url": "shopify://pages/about"
+      }
+    },
+    "divider": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
+    "product_faq": {
+      "type": "product-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you accept returns?",
+            "answer": "<p>We tested the masks up to 1 year but, as the material is non-porous and malleable, they can last longer than that with care (the logo may start to fade!)</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "What is used to clean the coop exterior and interior?",
+            "answer": ""
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How often do you need to clean the coop?",
+            "answer": ""
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "What do I do if my coop arrives damaged?",
+            "answer": ""
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What do my chickens do in the winter?",
+            "answer": ""
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How can I set up a run for my chickens?",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "label": "FAQ",
+        "footer": "<p>Your question not here? <a href=\"/pages/contact\">Contact Us</a></p>"
+      }
     }
   },
   "order": [
-    "main"
+    "image_banner",
+    "product_grid",
+    "divider",
+    "product_faq"
   ]
 }
