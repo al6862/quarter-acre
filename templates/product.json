@@ -286,6 +286,52 @@
       ],
       "settings": {}
     },
+    "divider_3VB4yM": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {}
+    },
+    "comparison_plywood": {
+      "type": "comparison-table",
+      "blocks": {
+        "row_glue": {
+          "type": "row",
+          "settings": {
+            "label": "Glue",
+            "ours": "Waterproof & boil-proof",
+            "theirs": "Rated for occasional wetting"
+          }
+        },
+        "row_layers": {
+          "type": "row",
+          "settings": {
+            "label": "Inner layers",
+            "ours": "Almost no gaps",
+            "theirs": "Gaps & knot holes allowed"
+          }
+        },
+        "row_built_for": {
+          "type": "row",
+          "settings": {
+            "label": "Built for",
+            "ours": "Boats, docks & constant moisture",
+            "theirs": "Sheathing under siding or roofing"
+          }
+        }
+      },
+      "block_order": [
+        "row_glue",
+        "row_layers",
+        "row_built_for"
+      ],
+      "settings": {
+        "eyebrow": "Marine-grade plywood",
+        "heading": "Marine-grade plywood compared with ordinary exterior plywood",
+        "text": "<p>The kiln changes the wood itself, from the surface to the core. A scratch or a sanded edge shows the same wood underneath.</p>",
+        "ours_label": "Our 7-ply marine plywood",
+        "theirs_label": "Ordinary exterior plywood"
+      }
+    },
     "product_sticky_nav_k4hKeG": {
       "type": "product-sticky-nav",
       "name": "Product Sticky Nav",
@@ -585,6 +631,11 @@
         "left_content": "<p>@Quarter.acre</p>",
         "right_content": "<p><a href=\"https://www.instagram.com/\" title=\"https://www.instagram.com/\">Follow</a></p>"
       }
+    },
+    "divider_eAE3nY": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {}
     }
   },
   "order": [
@@ -594,6 +645,9 @@
     "hotspot_features_inside",
     "split_slider_materials",
     "material_cards_main",
+    "divider_3VB4yM",
+    "comparison_plywood",
+    "divider_eAE3nY",
     "product_sticky_nav_k4hKeG",
     "split_media_content_QR4QAX",
     "split_media_content_prfcyG",
