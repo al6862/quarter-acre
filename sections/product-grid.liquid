@@ -48,14 +48,14 @@
                         {% if block.settings.tagline != blank %}
                             <p class="product-card__tagline">{{ block.settings.tagline }}</p>
                         {% endif %}
-                        {% assign rating = card_product.metafields.reviews.rating.value %}
-                        {% assign rating_count = card_product.metafields.reviews.rating_count.value %}
-                        {% if rating != blank %}
-                            <p class="product-card__rating">
-                                <span class="product-card__rating-star" aria-hidden="true">{{ 'star.svg' | inline_asset_content }}</span>
-                                <span class="product-card__rating-count">({{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %})</span>
-                            </p>
-                        {% endif %}
+                        {% assign rating = card_product.metafields.reviews.rating.value.rating | default: 0 %}
+                        {% assign rating_count = card_product.metafields.reviews.rating_count.value | default: 0 %}
+                        <p class="product-card__rating">
+                            <span class="product-card__rating-star" aria-hidden="true">{{ 'star.svg' | inline_asset_content }}</span>
+                            <span>{{ rating }}</span>
+                            <span class="product-card__rating-count">({{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %})</span>
+                        </p>
+
                     </div>
                     <a href="{{ variant.url }}" class="button button--outline product-card__button">
                         <span>{{ section.settings.button_label }}</span>
@@ -133,7 +133,7 @@
         flex-grow: 1;
         display: flex;
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0.25rem;
     }
     .product-card__title {
         color: var(--brown);
@@ -153,6 +153,7 @@
         color: var(--brown);
         background-color: var(--white);
         align-self: flex-start;
+        margin-top: 0.25rem;
         display: inline-flex;
         align-items: center;
         gap: 0.25rem;
@@ -233,7 +234,7 @@
             padding: 0 1.25rem;
         }
         .product-card {
-            gap: 2rem;
+            gap: 0.875rem;
         }
         .product-card__media {
             aspect-ratio: 332 / 373;
@@ -242,7 +243,7 @@
             aspect-ratio: 290 / 352;
         }
         .product-card__button {
-            margin-top: 0;
+            margin-top: 0.75rem;
         }
         .product-grid__compare {
             gap: 1.25rem;
