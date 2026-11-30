@@ -2,7 +2,7 @@
 {% assign rating = review_product.metafields.reviews.rating.value.rating | default: 0 | round: 1 %}
 {% assign rating_count = review_product.metafields.reviews.rating_count.value | default: 0 %}
 
-<reviews-carousel class="reviews-carousel">
+<scroll-row class="reviews-carousel">
     <div class="reviews-carousel__summary">
         <div class="reviews-carousel__score">
             <p class="reviews-carousel__rating">{{ rating }}</p>
@@ -19,7 +19,7 @@
     </div>
 
     <div class="reviews-carousel__main">
-        <div class="reviews-carousel__track">
+        <div class="reviews-carousel__track" data-track>
             {% for block in section.blocks %}
                 {% assign excerpt = block.settings.text | truncatewords: 25, '…' %}
                 <article class="review-card" {{ block.shopify_attributes }}>
@@ -51,7 +51,7 @@
             </button>
         </div>
     </div>
-</reviews-carousel>
+</scroll-row>
 
 {% stylesheet %}
     .reviews-carousel {

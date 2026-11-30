@@ -1,4 +1,4 @@
-<media-gallery class="media-gallery">
+<scroll-row class="media-gallery">
   {% if section.settings.left_content != blank or section.settings.right_content != blank %}
     <div class="media-gallery__content">
       {% if section.settings.left_content != blank %}
@@ -13,7 +13,7 @@
       {% endif %}
     </div>
   {% endif %}
-  <div class="media-gallery__slides">
+  <div class="media-gallery__slides" data-track>
     {% for block in section.blocks %}
       <div class="media-gallery__slide">
         {% if block.settings.link != blank %}
@@ -40,7 +40,7 @@
       {{ 'arrow-right.svg' | inline_asset_content }}
     </button>
   </div>
-</media-gallery>
+</scroll-row>
 
 {% stylesheet %}
   .media-gallery {
