@@ -526,3 +526,18 @@ class VideoPlayer extends HTMLElement {
 }
 
 customElements.define('video-player', VideoPlayer);
+
+class ReviewsCarousel extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const track = this.querySelector('.reviews-carousel__track');
+      const direction = button.dataset.action === 'next' ? 1 : -1;
+      track.scrollBy({ left: direction * track.firstElementChild.offsetWidth, behavior: 'smooth' });
+    });
+  }
+}
+
+customElements.define('reviews-carousel', ReviewsCarousel);

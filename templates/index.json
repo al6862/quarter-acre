@@ -146,6 +146,68 @@
       "settings": {
         "video": "shopify://files/videos/f344efca191445a7a51530c13b325c35.mp4"
       }
+    },
+    "reviews_carousel_xcDbNC": {
+      "type": "reviews-carousel",
+      "blocks": {
+        "review_rya9MP": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.... Read More",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_KgEgiq": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.... Read More",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_Rbf8i6": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.... Read More",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_8RiwdL": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.... Read More",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_hm3YFM": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.... Read More",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        }
+      },
+      "block_order": [
+        "review_rya9MP",
+        "review_KgEgiq",
+        "review_Rbf8i6",
+        "review_8RiwdL",
+        "review_hm3YFM"
+      ],
+      "name": "Reviews Carousel",
+      "settings": {
+        "product": "the-chicken-coop",
+        "button_label": "Write A Review"
+      }
     }
   },
   "order": [
@@ -154,6 +216,7 @@
     "divider_6A7q3H",
     "split_slider_y9Hygh",
     "feature_panel_U6NTYF",
-    "video_nFNEm4"
+    "video_nFNEm4",
+    "reviews_carousel_xcDbNC"
   ]
 }
