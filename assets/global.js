@@ -541,3 +541,18 @@ class ReviewsCarousel extends HTMLElement {
 }
 
 customElements.define('reviews-carousel', ReviewsCarousel);
+
+class MediaGallery extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      const track = this.querySelector('.media-gallery__slides');
+      const direction = button.dataset.action === 'next' ? 1 : -1;
+      track.scrollBy({ left: direction * track.firstElementChild.offsetWidth, behavior: 'smooth' });
+    });
+  }
+}
+
+customElements.define('media-gallery', MediaGallery);

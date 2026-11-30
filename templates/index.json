@@ -208,6 +208,55 @@
         "product": "the-chicken-coop",
         "button_label": "Write A Review"
       }
+    },
+    "divider_fPPTw7": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {}
+    },
+    "media_gallery_PPd3Mn": {
+      "type": "media-gallery",
+      "blocks": {
+        "slide_hpEFan": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0177930ce273bdd1ff8339a36a10179d1ef6f91e.jpg",
+            "link": ""
+          }
+        },
+        "slide_iRxVWN": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/745dc879300011f53ec3e258bd7fbd8b299309ef.jpg",
+            "link": ""
+          }
+        },
+        "slide_Md7gMn": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/16029885465bbb509a316ee7234abd182ed5afc0.jpg",
+            "link": ""
+          }
+        },
+        "slide_G9rrwY": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-04-29_at_12.22.07_PM_1.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_hpEFan",
+        "slide_iRxVWN",
+        "slide_Md7gMn",
+        "slide_G9rrwY"
+      ],
+      "name": "Media Gallery",
+      "settings": {
+        "left_content": "<p>@Quarter.acre</p>",
+        "right_content": "<p>Follow</p>"
+      }
     }
   },
   "order": [
@@ -217,6 +266,8 @@
     "split_slider_y9Hygh",
     "feature_panel_U6NTYF",
     "video_nFNEm4",
-    "reviews_carousel_xcDbNC"
+    "reviews_carousel_xcDbNC",
+    "divider_fPPTw7",
+    "media_gallery_PPd3Mn"
   ]
 }
