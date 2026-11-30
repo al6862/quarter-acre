@@ -70,6 +70,11 @@
         "compare_button_url": "shopify://pages/about"
       }
     },
+    "divider_6A7q3H": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {}
+    },
     "split_slider_y9Hygh": {
       "type": "split-slider",
       "blocks": {
@@ -99,16 +104,48 @@
         "text": "<p>Most coops are built from untreated pine, thin plywood and twisted chicken wire. We chose materials from boat building, decking and saunas instead, because they last for years outside in rain, snow and summer sun, and they are better for your hens.</p>"
       }
     },
-    "divider_6A7q3H": {
-      "type": "divider",
-      "name": "Divider",
-      "settings": {}
+    "feature_panel_U6NTYF": {
+      "type": "feature-panel",
+      "blocks": {
+        "column_GNFkc6": {
+          "type": "column",
+          "settings": {
+            "title": "Not a coating",
+            "text": "The kiln changes the wood itself, from the surface to the core. A scratch or a sanded edge shows the same wood underneath."
+          }
+        },
+        "column_Q9Fw3r": {
+          "type": "column",
+          "settings": {
+            "title": "Safe for chickens",
+            "text": "Only heat and steam are used. There are no preservatives for hens to peck at and nothing to  leach into the soil."
+          }
+        },
+        "column_KbyDeV": {
+          "type": "column",
+          "settings": {
+            "title": "Sauna grade wood",
+            "text": "Sauna builders choose it because it stays stable through heat and moisture and releases no resin."
+          }
+        }
+      },
+      "block_order": [
+        "column_GNFkc6",
+        "column_Q9Fw3r",
+        "column_KbyDeV"
+      ],
+      "name": "Feature Panel",
+      "settings": {
+        "eyebrow": "Why thermally modified wood",
+        "heading": "The heat changes the wood all the way through. Nothing is painted on, so nothing wears."
+      }
     }
   },
   "order": [
     "full_bleed_media_AHwzdM",
     "product_grid_xfLn9C",
     "divider_6A7q3H",
-    "split_slider_y9Hygh"
+    "split_slider_y9Hygh",
+    "feature_panel_U6NTYF"
   ]
 }
