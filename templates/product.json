@@ -11,7 +11,90 @@
   "sections": {
     "main": {
       "type": "product",
-      "settings": {}
+      "blocks": {
+        "option_detail_include_run": {
+          "type": "option_detail",
+          "settings": {
+            "value": "Include Run",
+            "description": "7.4 ft of extra room to roam",
+            "included": "The A-Frame Coop\nThe Run"
+          }
+        },
+        "option_detail_no_run": {
+          "type": "option_detail",
+          "settings": {
+            "value": "No Run",
+            "description": "For free-ranging hens or an existing run",
+            "included": "The A-Frame Coop"
+          }
+        },
+        "fact_setup": {
+          "type": "fact",
+          "settings": {
+            "text": "Sets up in under 30 minutes"
+          }
+        },
+        "fact_plywood": {
+          "type": "fact",
+          "settings": {
+            "text": "Marine-grade plywood panels"
+          }
+        },
+        "fact_shipping": {
+          "type": "fact",
+          "settings": {
+            "text": "Free shipping and returns"
+          }
+        },
+        "materials_main": {
+          "type": "materials",
+          "settings": {
+            "title": "Materials",
+            "open": true,
+            "frame": "Thermally modified hemlock frame",
+            "panels": "7-ply marine-grade plywood",
+            "mesh": "Black powder-coated steel mesh",
+            "hardware": "Stainless steel hardware"
+          }
+        },
+        "accordion_assembly": {
+          "type": "accordion",
+          "settings": {
+            "title": "Assembly",
+            "open": false,
+            "content": "<p>No complicated assembly. The panels are precision-cut to fit together easily, and you won’t need any specialty tools. Most setups take less than 30 minutes.</p>"
+          }
+        },
+        "accordion_shipping": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & Returns",
+            "open": false,
+            "content": "<p>We ship the coop flat-packed, with free shipping and free returns. Pre-orders are expected to ship April 1, 2027.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "option_detail_include_run",
+        "option_detail_no_run",
+        "fact_setup",
+        "fact_plywood",
+        "fact_shipping",
+        "materials_main",
+        "accordion_assembly",
+        "accordion_shipping"
+      ],
+      "settings": {
+        "subtitle": "Architect-designed. Built for chickens.",
+        "badge": "Fits 4-6 Hens",
+        "option_label": "Choose your run size",
+        "compare_label": "Compare Runs",
+        "compare_url": "",
+        "included_heading": "What’s Included",
+        "button_label": "Pre-Order",
+        "financing_text": "Pay over time with Affirm at checkout",
+        "shipping_note": "Expected to ship April 1, 2027"
+      }
     },
     "product_sticky_nav_k4hKeG": {
       "type": "product-sticky-nav",

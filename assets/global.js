@@ -556,3 +556,28 @@ class MediaGallery extends HTMLElement {
 }
 
 customElements.define('media-gallery', MediaGallery);
+
+class ProductGallery extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const thumbnail = event.target.closest('[data-thumbnail-index]');
+      const arrow = event.target.closest('[data-action]');
+      const slides = this.querySelectorAll('.product__slide');
+      const current = Array.from(slides).findIndex((slide) => slide.classList.contains('active'));
+      if (thumbnail) {
+        this.show(Number(thumbnail.dataset.thumbnailIndex));
+      } else if (arrow) {
+        const direction = arrow.dataset.action === 'next' ? 1 : -1;
+        this.show((current + direction + slides.length) % slides.length);
+      }
+    });
+  }
+
+  show(index) {
+    this.querySelectorAll('.product__slide').forEach((slide, i) => slide.classList.toggle('active', i === index));
+    this.querySelectorAll('.product__thumbnail').forEach((thumbnail, i) => thumbnail.classList.toggle('active', i === index));
+  }
+}
+
+customElements.define('product-gallery', ProductGallery);
