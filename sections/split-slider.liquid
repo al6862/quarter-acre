@@ -47,9 +47,8 @@
   @media screen and (min-width: 990px) {
     .split-slider {
         flex-direction: row;
-        justify-content: space-between;
-        gap: 2.5rem;
-        padding: 0 2rem 0 3.75rem;
+        gap: 0;
+        padding: 0;
     }
   }
 
@@ -60,9 +59,12 @@
   }
   @media screen and (min-width: 990px) {
     .split-slider__content {
-        flex: 0 1 31.625rem;
+        flex: 1 1 0;
         gap: 1.25rem;
-        padding-top: 1.25rem;
+        padding: 1.25rem 2.5rem 0 3.75rem;
+    }
+    .split-slider__content > * {
+        max-width: 31.625rem;
     }
   }
   .split-slider__heading-group {
@@ -108,7 +110,8 @@
         .split-slider__media {
             aspect-ratio: 688/735;
             order: 0;
-            flex: 0 1 43rem;
+            flex: 0 0 calc(50% - 2rem);
+            margin-right: 2rem;
         }
     }
     .split-slider__slide:not(.active) {

@@ -138,6 +138,7 @@
         "eyebrow": "How it works",
         "heading": "The details that make keeping chickens easier.",
         "image": "shopify://shop_images/run.png",
+        "show_toggle": true,
         "front_label": "Front",
         "back_label": "Back"
       }
@@ -167,6 +168,45 @@
         "eyebrow": "Daily care",
         "heading": "From egg collection to cleaning, the daily upkeep take a few minutes.",
         "text": "<p>The nesting box opens from the outside, so you collect eggs without going into the run. The roof panel lifts off and the side panels open wide for cleaning, and the surfaces wipe down with soap and water. The pop door runs on a UHMWPE cord that does not rot, stretch or fray in the weather, and neodymium magnets hold it shut.</p>"
+      }
+    },
+    "hotspot_features_inside": {
+      "type": "hotspot-features",
+      "blocks": {
+        "feature_nesting_roosting": {
+          "type": "feature",
+          "settings": {
+            "title": "Nesting Box & Roosting Bar",
+            "text": "Chicken furniture, but make it functional. Both pieces can be moved around or removed completely for easy cleaning."
+          }
+        },
+        "feature_floor": {
+          "type": "feature",
+          "settings": {
+            "title": "Easy to Clean Floor",
+            "text": ""
+          }
+        },
+        "feature_wood": {
+          "type": "feature",
+          "settings": {
+            "title": "Wood Structure",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_nesting_roosting",
+        "feature_floor",
+        "feature_wood"
+      ],
+      "settings": {
+        "eyebrow": "Inside the coop",
+        "heading": "An architect-designed house, with furniture to match.",
+        "image": "shopify://shop_images/Screenshot_2026-04-29_at_6.32.00_AM_3.png",
+        "show_toggle": false,
+        "front_label": "Front",
+        "back_label": "Back"
       }
     },
     "product_sticky_nav_k4hKeG": {
@@ -474,6 +514,7 @@
     "main",
     "hotspot_features_how",
     "split_slider_daily_care",
+    "hotspot_features_inside",
     "product_sticky_nav_k4hKeG",
     "split_media_content_QR4QAX",
     "split_media_content_prfcyG",
