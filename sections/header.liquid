@@ -34,11 +34,11 @@
     align-items: center;
     transition: color 300ms ease-out, background-color 300ms ease-out;
   }
-  :is(body[data-template="index"], body[data-template="product"]) header-element {
+  body[data-template="index"] header-element {
     --header-color: var(--white);
     --header-bg-color: transparent;
   }
-  :is(body[data-template="index"], body[data-template="product"]) header-element.scrolled-past-top {
+  body[data-template="index"] header-element.scrolled-past-top {
     --header-color: var(--color-foreground);
     --header-bg-color: var(--color-background);
   }

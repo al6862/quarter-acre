@@ -11,263 +11,600 @@
   "sections": {
     "main": {
       "type": "product",
-      "settings": {}
-    },
-    "product_sticky_nav_k4hKeG": {
-      "type": "product-sticky-nav",
-      "name": "Product Sticky Nav",
-      "settings": {}
-    },
-    "split_media_content_QR4QAX": {
-      "type": "split-media-content",
-      "name": "Split Media + Content",
+      "blocks": {
+        "option_detail_include_run": {
+          "type": "option_detail",
+          "settings": {
+            "value": "Include Run",
+            "description": "7.4 ft of extra room to roam",
+            "included": "The A-Frame Coop\nThe Run"
+          }
+        },
+        "option_detail_no_run": {
+          "type": "option_detail",
+          "settings": {
+            "value": "No Run",
+            "description": "For free-ranging hens or an existing run",
+            "included": "The A-Frame Coop"
+          }
+        },
+        "fact_setup": {
+          "type": "fact",
+          "settings": {
+            "text": "Sets up in under 30 minutes"
+          }
+        },
+        "fact_plywood": {
+          "type": "fact",
+          "settings": {
+            "text": "Marine-grade plywood panels"
+          }
+        },
+        "fact_shipping": {
+          "type": "fact",
+          "settings": {
+            "text": "Free shipping and returns"
+          }
+        },
+        "materials_main": {
+          "type": "materials",
+          "settings": {
+            "title": "Materials",
+            "open": true,
+            "frame": "Thermally modified hemlock frame",
+            "panels": "7-ply marine-grade plywood",
+            "mesh": "Black powder-coated steel mesh",
+            "hardware": "Stainless steel hardware"
+          }
+        },
+        "accordion_assembly": {
+          "type": "accordion",
+          "settings": {
+            "title": "Assembly",
+            "open": false,
+            "content": "<p>No complicated assembly. The panels are precision-cut to fit together easily, and you won’t need any specialty tools. Most setups take less than 30 minutes.</p>"
+          }
+        },
+        "accordion_shipping": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & Returns",
+            "open": false,
+            "content": "<p>We ship the coop flat-packed, with free shipping and free returns. Pre-orders are expected to ship April 1, 2027.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "option_detail_include_run",
+        "option_detail_no_run",
+        "fact_setup",
+        "fact_plywood",
+        "fact_shipping",
+        "materials_main",
+        "accordion_assembly",
+        "accordion_shipping"
+      ],
       "settings": {
-        "eyebrow": "Details",
-        "content": "<h1>Simple, modular, and built to last. Made from marine-grade plywood with a precision interlocking structure, it brings a quiet, architectural presence to your backyard.</h1>",
-        "image": "shopify://shop_images/aedf3dedc1776d917d2195e15305398777ea9860.png",
-        "media_caption": "",
-        "layout": "content_on_left"
+        "subtitle": "Architect-designed. Built for chickens.",
+        "badge": "Fits 4-6 Hens",
+        "option_label": "Choose your run size",
+        "compare_label": "Compare Runs",
+        "compare_url": "",
+        "included_heading": "What’s Included",
+        "button_label": "Pre-Order",
+        "financing_text": "Pay over time with Affirm at checkout",
+        "shipping_note": "Expected to ship April 1, 2027"
       }
     },
-    "split_media_content_prfcyG": {
-      "type": "split-media-content",
-      "blocks": {
-        "row_UYjJr9": {
-          "type": "row",
-          "settings": {
-            "heading": "Frame",
-            "subheading": "Dimensions",
-            "content": "34 x 12 x 9’’"
-          }
-        },
-        "row_iiRy3g": {
-          "type": "row",
-          "settings": {
-            "heading": "Run",
-            "subheading": "Dimensions",
-            "content": "34 x 12 x 9’’"
-          }
-        },
-        "row_3aL7C3": {
-          "type": "row",
-          "settings": {
-            "heading": "Capacity",
-            "subheading": "# of Chickens",
-            "content": "4-6 Chickens"
-          }
-        },
-        "row_9FUezV": {
-          "type": "row",
-          "settings": {
-            "heading": "Frame",
-            "subheading": "Materials",
-            "content": "Machine Grade Ply"
-          }
-        },
-        "row_nraeki": {
-          "type": "row",
-          "settings": {
-            "heading": "Accessories",
-            "subheading": "Materials",
-            "content": "Heavy Duty Steel"
-          }
-        }
-      },
-      "block_order": [
-        "row_UYjJr9",
-        "row_iiRy3g",
-        "row_3aL7C3",
-        "row_9FUezV",
-        "row_nraeki"
-      ],
-      "name": "Split Media + Content",
+    "divider_3VB4yM": {
+      "type": "divider",
+      "name": "Divider",
       "settings": {
-        "eyebrow": "Assembly",
-        "content": "<h1>Designed to feel straightforward from the start. Each panel is labeled and pre-drilled, allowing the structure to come together with minimal tools and time.</h1>",
-        "image": "shopify://shop_images/original_4a6a255a851fa344d2f5510107075c66_1.png",
-        "media_caption": "",
-        "layout": "media_on_left"
+        "hide_on_mobile": false
       }
     },
-    "media_slider_4beXia": {
-      "type": "media-slider",
+    "hotspot_features_how": {
+      "type": "hotspot-features",
       "blocks": {
-        "slide_iD7q8n": {
-          "type": "slide",
+        "feature_roof": {
+          "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/c89002d398500a7e8b497aaa5f41eeeb_4.png",
-            "eyebrow": "fig. (a)",
-            "content": "<p>Roof (2x2)</p><p>Material: Bamboo</p><p>This is adjustable lamp that can be filled at various angles and the shape.</p>"
+            "title": "Steep A-Frame Roof",
+            "text": "The steep pitch sheds rain and snow, keeping the nesting area dry through the seasons. Lift the roof panel for easy access to the entire coop."
           }
         },
-        "slide_mtfpK3": {
-          "type": "slide",
+        "feature_vents": {
+          "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/c89002d398500a7e8b497aaa5f41eeeb_3.png",
-            "eyebrow": "fig. (b)",
-            "content": "<p>Base (12x34)</p><p>Material: Plywood</p><p>This is adjustable lamp that can be filled at various angles and the shape.</p>"
+            "title": "Vents",
+            "text": "Built-in ventilation keeps fresh air moving without leaving your hens exposed to the elements."
           }
         },
-        "slide_w3Gxq3": {
-          "type": "slide",
+        "feature_nesting": {
+          "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/c89002d398500a7e8b497aaa5f41eeeb_2.png",
-            "eyebrow": "fig. (c)",
-            "content": "<p>Roosting Bar (34x34)</p><p>Material: Recycled Steel</p><p>This is adjustable lamp that can be filled at various angles and the shape.</p>"
+            "title": "Nesting Boxes",
+            "text": "A quiet, sheltered place for laying, with easy access when it’s time to collect eggs."
           }
         },
-        "slide_D9WpqT": {
-          "type": "slide",
+        "feature_panels": {
+          "type": "feature",
           "settings": {
-            "image": "shopify://shop_images/c89002d398500a7e8b497aaa5f41eeeb_1.png",
-            "eyebrow": "fig. (d)",
-            "content": "<p>Nesting Box (12x12)</p><p>Material: Recycled Steel</p><p>This is adjustable lamp that can be filled at various angles and the shape.</p>"
+            "title": "Large Access Panels",
+            "text": "Wide openings make it easy to reach in, clean up, check on your flock, and get to the places that matter."
           }
         }
       },
       "block_order": [
-        "slide_iD7q8n",
-        "slide_mtfpK3",
-        "slide_w3Gxq3",
-        "slide_D9WpqT"
+        "feature_roof",
+        "feature_vents",
+        "feature_nesting",
+        "feature_panels"
       ],
-      "name": "Media Slider",
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "The details that make keeping chickens easier.",
+        "image": "shopify://shop_images/run.png",
+        "show_toggle": true,
+        "front_label": "Front",
+        "back_label": "Back"
+      }
+    },
+    "divider_eAE3nY": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
+    "split_slider_daily_care": {
+      "type": "split-slider",
+      "blocks": {
+        "slide_88UfBM": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6_1072b6fa-2e6b-41b2-b28a-94721ea8a69d.png",
+            "caption": "Egg Collection"
+          }
+        },
+        "slide_egg_collection": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2023-07-13_at_9.36_9.jpg",
+            "caption": "Egg Collection"
+          }
+        }
+      },
+      "block_order": [
+        "slide_88UfBM",
+        "slide_egg_collection"
+      ],
+      "settings": {
+        "eyebrow": "Daily care",
+        "heading": "From egg collection to cleaning, the daily upkeep take a few minutes.",
+        "text": "<p>The nesting box opens from the outside, so you collect eggs without going into the run. The roof panel lifts off and the side panels open wide for cleaning, and the surfaces wipe down with soap and water. The pop door runs on a UHMWPE cord that does not rot, stretch or fray in the weather, and neodymium magnets hold it shut.</p>",
+        "image_position": "right",
+        "mobile_layout": "text-first"
+      }
+    },
+    "divider_product_1": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
+    "hotspot_features_inside": {
+      "type": "hotspot-features",
+      "blocks": {
+        "feature_nesting_roosting": {
+          "type": "feature",
+          "settings": {
+            "title": "Nesting Box & Roosting Bar",
+            "text": "Chicken furniture, but make it functional. Both pieces can be moved around or removed completely for easy cleaning."
+          }
+        },
+        "feature_floor": {
+          "type": "feature",
+          "settings": {
+            "title": "Easy to Clean Floor",
+            "text": ""
+          }
+        },
+        "feature_wood": {
+          "type": "feature",
+          "settings": {
+            "title": "Wood Structure",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_nesting_roosting",
+        "feature_floor",
+        "feature_wood"
+      ],
+      "settings": {
+        "eyebrow": "Inside the coop",
+        "heading": "An architect-designed house, with furniture to match.",
+        "image": "shopify://shop_images/Screenshot_2026-04-29_at_6.32.00_AM_3.png",
+        "show_toggle": false,
+        "front_label": "Front",
+        "back_label": "Back"
+      }
+    },
+    "divider_product_2": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
+    "split_slider_materials": {
+      "type": "split-slider",
+      "blocks": {
+        "slide_bfrnFW": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-04-29_at_12.22.07_PM_1.png",
+            "caption": ""
+          }
+        },
+        "slide_WacwjU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6.png",
+            "caption": "Untreated Pine"
+          }
+        }
+      },
+      "block_order": [
+        "slide_bfrnFW",
+        "slide_WacwjU"
+      ],
+      "settings": {
+        "eyebrow": "Materials",
+        "heading": "We looked past the usual coop materials for something better.",
+        "text": "<p>Most coops are built from untreated pine, thin plywood, and twisted chicken wire. We chose materials from boat building, decking, and saunas instead. These materials are made to hold up in rain, snow, and summer sun. A water-based, low-VOC finish protects the wood while keeping the materials inside your hens’ home simple.</p>",
+        "image_position": "right",
+        "mobile_layout": "no-image"
+      }
+    },
+    "material_cards_main": {
+      "type": "material-cards",
+      "blocks": {
+        "card_latch": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-09-25_at_1.34.39_PM_2.png",
+            "eyebrow": "The Latch",
+            "heading": "A simple, but solid latch system",
+            "checks": "Easy to open and close\nBuilt for everyday use\nDesigned to hold up outdoors\nResists rot and stays straight in wet weather"
+          }
+        },
+        "card_floor": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/a.png",
+            "eyebrow": "The Floor",
+            "heading": "Plastic floor made for easy cleanups",
+            "checks": "Smooth surface wipes clean\nWater-resistant and easy to maintain\nLess fuss when it’s time to clean the coop\nMakes routine cleanouts easier"
+          }
+        },
+        "card_run": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/mesh.png",
+            "eyebrow": "The Run",
+            "heading": "Black powder-coated steel mesh",
+            "checks": "Welded 1 mm steel wire\nWelded at every crossing, so it cannot be pulled apart like chicken wire\nSealed with a baked-on powder coat\nBlack, so you see your hens instead of a cage"
+          }
+        },
+        "card_hardware": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/steel.png",
+            "eyebrow": "The Hardware",
+            "heading": "Stainless steel throughout",
+            "checks": "Every hinge, latch, bolt and screw\nNo rust and no streaks on the wood\nResists the mild acid in thermally modified wood, which corrodes ordinary steel\nNeodymium magnets hold the pop door shut"
+          }
+        }
+      },
+      "block_order": [
+        "card_latch",
+        "card_floor",
+        "card_run",
+        "card_hardware"
+      ],
       "settings": {}
     },
-    "split_media_content_BtDBpN": {
-      "type": "split-media-content",
-      "blocks": {
-        "image_nxNJrn": {
-          "type": "image",
-          "settings": {
-            "image": "shopify://shop_images/76521ac95d40ed402852b65931f4708ab8ec1a90_1.png"
-          }
-        }
-      },
-      "block_order": [
-        "image_nxNJrn"
-      ],
-      "name": "Split Media + Content",
+    "divider_product_3": {
+      "type": "divider",
       "settings": {
-        "eyebrow": "Cleaning",
-        "content": "<h1>Smooth interior surfaces and removable panels make routine cleaning and egg retrieval straightforward.</h1>",
-        "image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6.png",
-        "media_caption": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex.</p>",
-        "layout": "content_on_left"
+        "hide_on_mobile": false
       }
     },
-    "drawers_7HjxCW": {
-      "type": "drawers",
+    "comparison_plywood": {
+      "type": "comparison-table",
       "blocks": {
-        "drawer_mWbBfy": {
-          "type": "drawer",
+        "row_glue": {
+          "type": "row",
           "settings": {
-            "heading": "Easy Door",
-            "content": "<p>Wide access doors with ventilation are designed to make feeding, cleaning, and everyday care feel simple and intuitive.</p>",
-            "first_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_13.png",
-            "first_caption": "Nesting Box",
-            "first_image_content": "",
-            "second_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_14.png",
-            "second_caption": "Egg Collection",
-            "second_image_content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex.</p>"
+            "label": "Glue",
+            "ours": "Waterproof & boil-proof",
+            "theirs": "Rated for occasional wetting"
           }
         },
-        "drawer_RPhigr": {
-          "type": "drawer",
+        "row_layers": {
+          "type": "row",
           "settings": {
-            "heading": "Nest Boxes",
-            "content": "<p>Integrated nest boxes provide a quiet, comfortable space for laying while remaining easily accessible for collection.</p>",
-            "first_image": "shopify://shop_images/eca484019ebe1a6fe3995503d40d8e4c011f3ac0-2250x3000_4_d21389de-5cd3-431e-9d27-d3c5bb77cf14.png",
-            "first_caption": "Egg Collection",
-            "first_image_content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex.</p>",
-            "second_image": "shopify://shop_images/787717c2a050d143b2776359565d76314cfa18f9_1.png",
-            "second_caption": "Nesting Box",
-            "second_image_content": ""
+            "label": "Inner layers",
+            "ours": "Almost no gaps",
+            "theirs": "Gaps & knot holes allowed"
           }
         },
-        "drawer_fm4biT": {
-          "type": "drawer",
+        "row_built_for": {
+          "type": "row",
           "settings": {
-            "heading": "Roosting Bar",
-            "content": "<p>A built-in roosting bar gives chickens a secure, elevated place to rest overnight, and easy to remove and clean when needed.</p>",
-            "first_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_14_1_42bac3b1-5736-4dc6-baf4-e74ad9cec639.png",
-            "first_caption": "Egg Collection",
-            "first_image_content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex.</p>",
-            "second_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_14_2.png",
-            "second_caption": "Egg Collection",
-            "second_image_content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex.</p>"
+            "label": "Built for",
+            "ours": "Boats, docks & constant moisture",
+            "theirs": "Sheathing under siding or roofing"
           }
         }
       },
       "block_order": [
-        "drawer_mWbBfy",
-        "drawer_RPhigr",
-        "drawer_fm4biT"
+        "row_glue",
+        "row_layers",
+        "row_built_for"
       ],
-      "name": "Drawers",
+      "settings": {
+        "eyebrow": "Marine-grade plywood",
+        "heading": "Marine-grade plywood compared with ordinary exterior plywood",
+        "text": "<p>The kiln changes the wood itself, from the surface to the core. A scratch or a sanded edge shows the same wood underneath.</p>",
+        "ours_label": "Our 7-ply marine plywood",
+        "theirs_label": "Ordinary exterior plywood"
+      }
+    },
+    "divider_product_4": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
+    "setup_compare_runs": {
+      "type": "setup-compare",
+      "blocks": {
+        "setup_standard": {
+          "type": "setup",
+          "settings": {
+            "image": "shopify://shop_images/run.png",
+            "title": "Standard Run",
+            "values": "A good starting point for most flocks\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
+            "subtitle": "7.4 ft of extra room to roam",
+            "option_value": "Include Run"
+          }
+        },
+        "setup_no_run": {
+          "type": "setup",
+          "settings": {
+            "image": "shopify://shop_images/run.png",
+            "title": "No Run",
+            "values": "Free-ranging hens or a run you already have\n4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
+            "subtitle": "For free-ranging hens or an existing run",
+            "option_value": "No Run"
+          }
+        },
+        "setup_extended": {
+          "type": "setup",
+          "settings": {
+            "image": "shopify://shop_images/run.png",
+            "title": "Extended Run",
+            "values": "Bigger flocks or more room to roam\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
+            "subtitle": "9.2 ft for bigger flocks",
+            "option_value": ""
+          }
+        }
+      },
+      "block_order": [
+        "setup_standard",
+        "setup_no_run",
+        "setup_extended"
+      ],
+      "settings": {
+        "eyebrow": "Built for Your Flock",
+        "heading": "Choose the run that fits your chickens, your space, and how you keep them.",
+        "labels": "Best for\nFlock size\nCoop floor\nRun floor\nTotal floor\nRun length\nOverall length\nWidth x height\nPrice"
+      }
+    },
+    "divider_product_5": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
+    "tabbed_images_dimensions": {
+      "type": "tabbed-images",
+      "blocks": {
+        "tab_coop": {
+          "type": "tab",
+          "settings": {
+            "label": "Coop",
+            "image": "shopify://shop_images/Screenshot_2026-09-25_at_1.43.41_PM_1.png"
+          }
+        },
+        "tab_coop_run": {
+          "type": "tab",
+          "settings": {
+            "label": "Coop with Run",
+            "image": "shopify://shop_images/original_4a6a255a851fa344d2f5510107075c66_1.png"
+          }
+        },
+        "tab_coop_extended": {
+          "type": "tab",
+          "settings": {
+            "label": "Coop Extended Run",
+            "image": "shopify://shop_images/Screenshot_2026-09-25_at_1.43.41_PM_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "tab_coop",
+        "tab_coop_run",
+        "tab_coop_extended"
+      ],
       "settings": {}
     },
-    "split_image_grid_content_MEUC3G": {
-      "type": "split-image-grid-content",
+    "divider_product_6": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": true
+      }
+    },
+    "split_slider_testimonial": {
+      "type": "split-slider",
       "blocks": {
-        "row_xDifqr": {
-          "type": "row",
+        "slide_tester": {
+          "type": "slide",
           "settings": {
-            "heading": "Compatible Paint",
-            "subheading": "Customization",
-            "content": "<a href=\"/collections/frontpage\" title=\"Home page\">Visit</a>"
-          }
-        },
-        "row_NkNy8f": {
-          "type": "row",
-          "settings": {
-            "heading": "Compatible Door",
-            "subheading": "Customization",
-            "content": "<a href=\"/collections/frontpage\" title=\"Home page\">Visit</a>"
-          }
-        },
-        "row_JKFYtw": {
-          "type": "row",
-          "settings": {
-            "heading": "Water Feeder",
-            "subheading": "Customization",
-            "content": "<a href=\"/collections/frontpage\" title=\"Home page\">Visit</a>"
+            "image": "shopify://shop_images/c185cdc79b52e2cd0c77f167405dd36fb3b3439b.png",
+            "caption": "★ 5.0 Name Here"
           }
         }
       },
       "block_order": [
-        "row_xDifqr",
-        "row_NkNy8f",
-        "row_JKFYtw"
+        "slide_tester"
       ],
-      "name": "Split Image Grid + Content",
       "settings": {
-        "eyebrow": "Make it your own",
-        "content": "<h1>Customize your coop to fit the style and vibe of your backyard. This coop is ready to paint and adapt whether it blends into the landscape or stands out as a focal point, the structure is designed to evolve with your space.</h1>",
-        "first_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_10.png",
-        "first_thumbnail": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_12_1.png",
-        "first_eyebrow": "Winter Green",
-        "first_content": "Sally G painted her coop using Home Depot’s outdoor paint in the shade Winter Green to match her garden. Weather proof paint can be applied with any hardware brush.",
-        "second_image": "shopify://shop_images/de1da031299f601fe6a430edd50955451025085b_1.png",
-        "second_thumbnail": "shopify://shop_images/de1da031299f601fe6a430edd50955451025085b_1.png",
-        "second_eyebrow": "Red",
-        "second_content": "Red Content",
-        "third_image": "shopify://shop_images/d83bfaf06df60c7c2feaf199b02819542a1f833d_1.png",
-        "third_thumbnail": "shopify://shop_images/d83bfaf06df60c7c2feaf199b02819542a1f833d_1.png",
-        "third_eyebrow": "White",
-        "third_content": "White Content",
-        "layout": "media_on_left"
+        "eyebrow": "From an early tester",
+        "heading": "“It arrived beautifully designed, but what really sold us was how easy it was to make it our own. Painting it to match our house made it feel less like a farm product and more like part of our home.”",
+        "text": "<p>Leila, Copake NY</p>",
+        "image_position": "left"
       }
     },
-    "split_media_content_4KrWya": {
-      "type": "split-media-content",
-      "name": "Split Media + Content",
+    "divider_product_7": {
+      "type": "divider",
       "settings": {
-        "eyebrow": "★ 5.0 Stars",
-        "content": "<h1>“It arrived beautifully designed, but what really sold us was how easy it was to make it our own. Painting it to match our house made it feel less like a farm product and more like part of our home.”</h1><p>Martha from Roscoe, New York</p>",
-        "image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_12.png",
-        "media_caption": "",
-        "layout": "content_on_left"
+        "hide_on_mobile": false
+      }
+    },
+    "reviews_carousel_product": {
+      "type": "reviews-carousel",
+      "blocks": {
+        "review_megan_1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_megan_2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_megan_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_megan_4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        }
+      },
+      "block_order": [
+        "review_megan_1",
+        "review_megan_2",
+        "review_megan_3",
+        "review_megan_4"
+      ],
+      "settings": {
+        "product": "the-chicken-coop",
+        "button_label": "Write A Review"
+      }
+    },
+    "divider_product_8": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
+    "product_faq_main": {
+      "type": "product-faq",
+      "blocks": {
+        "question_1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you accept returns?",
+            "answer": "<p>We tested the masks up to 1 year but, as the material is non-porous and malleable, they can last longer than that with care (the logo may start to fade!)</p>"
+          }
+        },
+        "question_2": {
+          "type": "question",
+          "settings": {
+            "question": "What is used to clean the coop exterior and interior?",
+            "answer": ""
+          }
+        },
+        "question_3": {
+          "type": "question",
+          "settings": {
+            "question": "How often do you need to clean the coop?",
+            "answer": ""
+          }
+        },
+        "question_4": {
+          "type": "question",
+          "settings": {
+            "question": "What do I do if my coop arrives damaged?",
+            "answer": ""
+          }
+        },
+        "question_5": {
+          "type": "question",
+          "settings": {
+            "question": "What do my chickens do in the winter?",
+            "answer": ""
+          }
+        },
+        "question_6": {
+          "type": "question",
+          "settings": {
+            "question": "How can I set up a run for my chickens?",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "question_1",
+        "question_2",
+        "question_3",
+        "question_4",
+        "question_5",
+        "question_6"
+      ],
+      "settings": {
+        "label": "FAQ",
+        "footer": "<p>Your question not here? <a href=\"/pages/contact\">Contact Us</a></p>"
+      }
+    },
+    "divider_product_9": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
       }
     },
     "media_gallery_yh84P8": {
@@ -297,6 +634,7 @@
         "slide_tTBDPW": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-04-29_at_12.22.07_PM_1.png",
             "link": ""
           }
         }
@@ -316,14 +654,28 @@
   },
   "order": [
     "main",
-    "product_sticky_nav_k4hKeG",
-    "split_media_content_QR4QAX",
-    "split_media_content_prfcyG",
-    "media_slider_4beXia",
-    "split_media_content_BtDBpN",
-    "drawers_7HjxCW",
-    "split_image_grid_content_MEUC3G",
-    "split_media_content_4KrWya",
+    "divider_3VB4yM",
+    "hotspot_features_how",
+    "divider_eAE3nY",
+    "split_slider_daily_care",
+    "divider_product_1",
+    "hotspot_features_inside",
+    "divider_product_2",
+    "split_slider_materials",
+    "material_cards_main",
+    "divider_product_3",
+    "comparison_plywood",
+    "divider_product_4",
+    "setup_compare_runs",
+    "divider_product_5",
+    "tabbed_images_dimensions",
+    "divider_product_6",
+    "split_slider_testimonial",
+    "divider_product_7",
+    "reviews_carousel_product",
+    "divider_product_8",
+    "product_faq_main",
+    "divider_product_9",
     "media_gallery_yh84P8"
   ]
 }

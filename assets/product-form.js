@@ -81,7 +81,7 @@ class ProductForm extends HTMLElement {
       if (text) this.submitButton.querySelector('.product__atb-text').textContent = text;
     } else {
       this.submitButton.removeAttribute('disabled');
-      this.submitButton.querySelector('.product__atb-text').textContent = 'Add to Bag';
+      this.submitButton.querySelector('.product__atb-text').textContent = this.submitButton.dataset.label || 'Add to Bag';
     }
   }
 }

@@ -64,7 +64,7 @@
 }
 
 @media screen and (min-width: 990px) {
-  body[data-template="index"] main {
+  :is(body[data-template="index"], body[data-template="product"]) main {
     display: flex;
     flex-direction: column;
     gap: 3.75rem;
@@ -251,4 +251,26 @@ button[type="button"]:hover, .button:hover {
 .shopify-policy__title {
   text-align: left !important;
   margin: 0 0 2rem !important;
+}
+
+.scroll-row__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0 0.875rem;
+}
+.scroll-row__control {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--white);
+  cursor: pointer;
+}
+@media screen and (min-width: 990px) {
+  .scroll-row__controls {
+    display: none;
+  }
 }

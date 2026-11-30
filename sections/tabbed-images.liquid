@@ -1,0 +1,84 @@
+<tabbed-images class="tabbed-images">
+  {% for block in section.blocks %}
+    <div class="tabbed-images__image{% if forloop.first %} active{% endif %}" data-tab="{{ forloop.index }}" {{ block.shopify_attributes }}>
+      {% if block.settings.image != blank %}
+        {{ block.settings.image | image_url: width: 2752 | image_tag: loading: 'lazy', sizes: '100vw' }}
+      {% endif %}
+    </div>
+  {% endfor %}
+
+  <div class="tabbed-images__tabs">
+    {% for block in section.blocks %}
+      <button class="tabbed-images__tab{% if forloop.first %} active{% endif %}" data-tab="{{ forloop.index }}">{{ block.settings.label }}</button>
+    {% endfor %}
+  </div>
+</tabbed-images>
+
+{% stylesheet %}
+  .tabbed-images {
+    display: none;
+    position: relative;
+    margin: 0 var(--page-gutter);
+    aspect-ratio: 1376 / 735;
+    overflow: hidden;
+    background-color: var(--eggshell);
+  }
+  @media screen and (min-width: 990px) {
+    .tabbed-images {
+      display: block;
+    }
+  }
+  .tabbed-images__image {
+    height: 100%;
+  }
+  .tabbed-images__image:not(.active) {
+    display: none;
+  }
+  .tabbed-images__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tabbed-images__tabs {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    display: flex;
+    gap: 0.375rem;
+    padding: 0.25rem;
+    background-color: var(--brown-10);
+  }
+  .tabbed-images__tab {
+    padding: 0.5rem 2rem;
+    color: var(--brown-70);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 145%;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .tabbed-images__tab.active {
+    background-color: var(--white);
+    color: var(--brown);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Tabbed Images",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "image_picker", "id": "image", "label": "Image" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Tabbed Images" }]
+}
+{% endschema %}

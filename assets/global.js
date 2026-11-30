@@ -527,32 +527,113 @@ class VideoPlayer extends HTMLElement {
 
 customElements.define('video-player', VideoPlayer);
 
-class ReviewsCarousel extends HTMLElement {
+
+
+class ProductGallery extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const thumbnail = event.target.closest('[data-thumbnail-index]');
+      const arrow = event.target.closest('[data-action]');
+      const slides = this.querySelectorAll('.product__slide');
+      const current = Array.from(slides).findIndex((slide) => slide.classList.contains('active'));
+      if (thumbnail) {
+        this.show(Number(thumbnail.dataset.thumbnailIndex));
+      } else if (arrow) {
+        const direction = arrow.dataset.action === 'next' ? 1 : -1;
+        this.show((current + direction + slides.length) % slides.length);
+      }
+    });
+  }
+
+  show(index) {
+    this.querySelectorAll('.product__slide').forEach((slide, i) => slide.classList.toggle('active', i === index));
+    this.querySelectorAll('.product__thumbnail').forEach((thumbnail, i) => thumbnail.classList.toggle('active', i === index));
+  }
+}
+
+customElements.define('product-gallery', ProductGallery);
+
+class HotspotFeatures extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const viewButton = event.target.closest('[data-view-button]');
+      if (viewButton) {
+        this.dataset.view = viewButton.dataset.viewButton;
+        return;
+      }
+      const button = event.target.closest('[data-feature]');
+      if (!button) return;
+      this.querySelectorAll('[data-feature]').forEach((element) => {
+        element.classList.toggle('active', element.dataset.feature === button.dataset.feature);
+      });
+    });
+  }
+}
+
+customElements.define('hotspot-features', HotspotFeatures);
+
+class TabbedImages extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const tab = event.target.closest('button[data-tab]');
+      if (!tab) return;
+      this.querySelectorAll('[data-tab]').forEach((element) => {
+        element.classList.toggle('active', element.dataset.tab === tab.dataset.tab);
+      });
+    });
+  }
+}
+
+customElements.define('tabbed-images', TabbedImages);
+
+class ScrollRow extends HTMLElement {
   constructor() {
     super();
     this.addEventListener('click', (event) => {
       const button = event.target.closest('[data-action]');
       if (!button) return;
-      const track = this.querySelector('.reviews-carousel__track');
+      const track = this.querySelector('[data-track]');
+      const item = Array.from(track.children).find((child) => child.offsetWidth > 0);
       const direction = button.dataset.action === 'next' ? 1 : -1;
-      track.scrollBy({ left: direction * track.firstElementChild.offsetWidth, behavior: 'smooth' });
+      track.scrollBy({ left: direction * item.offsetWidth, behavior: 'smooth' });
     });
   }
 }
 
-customElements.define('reviews-carousel', ReviewsCarousel);
+customElements.define('scroll-row', ScrollRow);
 
-class MediaGallery extends HTMLElement {
+class SetupOptions extends HTMLElement {
   constructor() {
     super();
     this.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-action]');
+      const button = event.target.closest('[data-option-value]');
       if (!button) return;
-      const track = this.querySelector('.media-gallery__slides');
-      const direction = button.dataset.action === 'next' ? 1 : -1;
-      track.scrollBy({ left: direction * track.firstElementChild.offsetWidth, behavior: 'smooth' });
+      const optionValue = CSS.escape(button.dataset.optionValue);
+      const input = document.querySelector(`.product__option-fieldset input[value="${optionValue}"]`);
+      if (input) input.click();
+    });
+    this.handleOptionChange = (event) => {
+      if (event.target.matches('.product__option-fieldset input')) this.select(event.target.value);
+    };
+  }
+
+  connectedCallback() {
+    document.addEventListener('change', this.handleOptionChange);
+  }
+
+  disconnectedCallback() {
+    document.removeEventListener('change', this.handleOptionChange);
+  }
+
+  select(optionValue) {
+    this.querySelectorAll('.setup-compare__tile').forEach((tile) => {
+      const button = tile.querySelector('[data-option-value]');
+      tile.classList.toggle('selected', button?.dataset.optionValue === optionValue);
     });
   }
 }
 
-customElements.define('media-gallery', MediaGallery);
+customElements.define('setup-options', SetupOptions);

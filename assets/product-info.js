@@ -299,10 +299,10 @@ class ProductInfo extends HTMLElement {
   }
 
   updatePrice(html) {
-    const price = html.querySelector('.product__price');
-    if (price && this.querySelector('.product__price')) {
-      this.querySelector('.product__price').innerHTML = price.innerHTML;
-    }
+    const prices = html.querySelectorAll('.product__price');
+    this.querySelectorAll('.product__price').forEach((price, i) => {
+      if (prices[i]) price.innerHTML = prices[i].innerHTML;
+    });
   }
 
   setUnavailable() {

@@ -1,0 +1,257 @@
+{%- liquid
+  assign image = section.settings.image | default: product.featured_image
+  assign back_image = blank
+  if section.settings.show_toggle
+    assign back_image = section.settings.back_image | default: product.media[1].preview_image
+  endif
+  assign hotspot_count = section.blocks.size | at_most: 4
+-%}
+
+<hotspot-features class="hotspot-features" data-view="front">
+  <div class="hotspot-features__header">
+    {% if section.settings.eyebrow != blank %}
+      <p class="hotspot-features__eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      <h2 class="hotspot-features__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+  </div>
+
+  <div class="hotspot-features__media">
+    {% if image != blank %}
+      {{ image | image_url: width: 1400 | image_tag: class: 'hotspot-features__image', data-view: 'front', loading: 'lazy', sizes: '(min-width: 990px) 48vw, 100vw' }}
+    {% endif %}
+    {% if back_image != blank %}
+      {{ back_image | image_url: width: 1400 | image_tag: class: 'hotspot-features__image', data-view: 'back', loading: 'lazy', sizes: '(min-width: 990px) 48vw, 100vw' }}
+    {% endif %}
+    {% for i in (1..hotspot_count) %}
+      <button class="hotspot-features__hotspot{% if i == 1 %} active{% endif %}" data-feature="{{ i }}" data-view="front" aria-label="Show feature {{ i }}">{{ i }}</button>
+    {% endfor %}
+    {% if back_image != blank %}
+      <div class="hotspot-features__toggle">
+        <button class="hotspot-features__toggle-button" data-view-button="front">{{ section.settings.front_label }}</button>
+        <button class="hotspot-features__toggle-button" data-view-button="back">{{ section.settings.back_label }}</button>
+      </div>
+    {% endif %}
+  </div>
+
+  <ol class="hotspot-features__list">
+    {% for block in section.blocks %}
+      <li class="hotspot-features__item" {{ block.shopify_attributes }}>
+        <button class="hotspot-features__item-heading{% if forloop.first %} active{% endif %}" data-feature="{{ forloop.index }}">
+          <span class="hotspot-features__number">{{ forloop.index }}</span>
+          {{ block.settings.title }}
+        </button>
+        {% if block.settings.text != blank %}
+          <p class="hotspot-features__item-text">{{ block.settings.text }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+</hotspot-features>
+
+{% stylesheet %}
+  .hotspot-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 3.125rem 0.875rem;
+    color: var(--brown);
+    letter-spacing: 0.01em;
+  }
+  .hotspot-features__list {
+    list-style: none;
+    padding: 0;
+  }
+  @media screen and (min-width: 990px) {
+    .hotspot-features {
+      display: grid;
+      grid-template-columns: calc(50% - 2rem) 1fr;
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: 1.25rem 0;
+      padding: 0 0 0 2rem;
+    }
+    .hotspot-features__header,
+    .hotspot-features__list {
+      grid-column: 2;
+      width: 100%;
+      max-width: 39.5625rem;
+      padding-left: 5.9375rem;
+      padding-right: 2rem;
+    }
+    .hotspot-features__header {
+      padding-top: 1.25rem;
+    }
+  }
+
+  .hotspot-features__media {
+    position: relative;
+    aspect-ratio: 374 / 400;
+    overflow: hidden;
+  }
+  @media screen and (min-width: 990px) {
+    .hotspot-features__media {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      aspect-ratio: 688 / 735;
+    }
+  }
+  .hotspot-features__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hotspot-features[data-view="front"] [data-view="back"],
+  .hotspot-features[data-view="back"] [data-view="front"] {
+    display: none;
+  }
+
+  .hotspot-features__toggle {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: flex;
+    padding: 0.25rem;
+    background-color: var(--brown-10);
+  }
+  .hotspot-features__toggle-button {
+    width: 6.0625rem;
+    padding: 0.5rem 0;
+    color: var(--brown-70);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 145%;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+  }
+  .hotspot-features[data-view="front"] [data-view-button="front"],
+  .hotspot-features[data-view="back"] [data-view-button="back"] {
+    background-color: var(--white);
+    color: var(--brown);
+  }
+
+  .hotspot-features__hotspot,
+  .hotspot-features__number {
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px;
+    border: 1px solid transparent;
+    background-clip: content-box;
+    color: var(--brown);
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+  .hotspot-features__hotspot {
+    position: absolute;
+    background-color: var(--white);
+    cursor: pointer;
+  }
+  .hotspot-features__hotspot[data-feature="1"] {
+    left: 21.7%;
+    top: 32.4%;
+  }
+  .hotspot-features__hotspot[data-feature="2"] {
+    left: 10%;
+    top: 59.2%;
+  }
+  .hotspot-features__hotspot[data-feature="3"] {
+    left: 33.1%;
+    top: 67.8%;
+  }
+  .hotspot-features__hotspot[data-feature="4"] {
+    left: 85.8%;
+    top: 46.5%;
+  }
+  .hotspot-features__number {
+    flex: 0 0 1.5rem;
+    background-color: var(--eggshell);
+  }
+  .hotspot-features__hotspot.active,
+  .hotspot-features__item-heading.active .hotspot-features__number {
+    border-color: var(--brown);
+  }
+
+  .hotspot-features__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+  .hotspot-features__eyebrow {
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+  }
+  .hotspot-features__heading {
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 128%;
+    letter-spacing: -0.03em;
+  }
+
+  .hotspot-features__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--brown-10);
+  }
+  .hotspot-features__item:last-child {
+    border-bottom: 1px solid var(--brown-10);
+  }
+  .hotspot-features__item-heading {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    color: var(--brown);
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+    letter-spacing: 0.01em;
+    text-align: left;
+    cursor: pointer;
+  }
+  .hotspot-features__item-text {
+    padding-left: 2.75rem;
+    color: var(--brown-70);
+    font-weight: 400;
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+  .hotspot-features__item:not(:has(.active)) .hotspot-features__item-text {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Hotspot Features",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The details that make keeping chickens easier." },
+    { "type": "image_picker", "id": "image", "label": "Front image", "info": "Defaults to the product's main image" },
+    { "type": "checkbox", "id": "show_toggle", "label": "Show Front/Back toggle", "default": false },
+    { "type": "image_picker", "id": "back_image", "label": "Back image", "info": "Defaults to the product's second image" },
+    { "type": "text", "id": "front_label", "label": "Front label", "default": "Front" },
+    { "type": "text", "id": "back_label", "label": "Back label", "default": "Back" }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hotspot Features" }]
+}
+{% endschema %}

@@ -1,0 +1,130 @@
+<div class="product-faq">
+  <p class="product-faq__label">{{ section.settings.label }}</p>
+  <div class="product-faq__list">
+    {% for block in section.blocks %}
+      <details class="product-faq__item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+        <summary class="product-faq__question">
+          {{ block.settings.question }}
+          <span class="product-faq__icon" aria-hidden="true">{{ 'icon-accordion-plus.svg' | inline_asset_content }}</span>
+        </summary>
+        {% if block.settings.answer != blank %}
+          <div class="product-faq__answer rte">{{ block.settings.answer }}</div>
+        {% endif %}
+      </details>
+    {% endfor %}
+    {% if section.settings.footer != blank %}
+      <div class="product-faq__footer rte">{{ section.settings.footer }}</div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .product-faq {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 3.125rem 0.875rem;
+    color: var(--brown);
+    letter-spacing: 0.01em;
+  }
+  @media screen and (min-width: 990px) {
+    .product-faq {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 1.125rem;
+      padding: 2.5rem var(--page-gutter);
+    }
+  }
+  .product-faq__label,
+  .product-faq__question {
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+  }
+  @media screen and (min-width: 990px) {
+    .product-faq__label {
+      flex: 0 0 9.8125rem;
+    }
+  }
+  .product-faq__list {
+    flex: 1 1 0;
+  }
+  @media screen and (max-width: 989px) {
+    .product-faq {
+      gap: 2rem;
+    }
+    .product-faq__list {
+      border-top: 1px solid var(--brown-10);
+    }
+    .product-faq__item:first-child {
+      padding-top: 1.25rem;
+    }
+  }
+  .product-faq__item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--brown-10);
+  }
+  .product-faq__item:first-child {
+    padding-top: 0;
+  }
+  .product-faq__question {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    list-style: none;
+    cursor: pointer;
+  }
+  .product-faq__question::-webkit-details-marker {
+    display: none;
+  }
+  .product-faq__icon {
+    flex: 0 0 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--white);
+  }
+  .product-faq__icon svg {
+    transition: transform 300ms ease-out;
+  }
+  .product-faq__item[open] .product-faq__icon svg {
+    transform: rotate(45deg);
+  }
+  .product-faq__answer,
+  .product-faq__footer {
+    color: var(--brown-70);
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+  .product-faq__answer {
+    max-width: 64.1875rem;
+    margin-top: 1.25rem;
+  }
+  .product-faq__footer {
+    margin-top: 1.25rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product FAQ",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "FAQ" },
+    { "type": "richtext", "id": "footer", "label": "Footer text", "default": "<p>Your question not here? <a href=\"/pages/contact\">Contact Us</a></p>" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product FAQ" }]
+}
+{% endschema %}

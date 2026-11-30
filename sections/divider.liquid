@@ -1,4 +1,4 @@
-<hr class="divider">
+<hr class="divider{% if section.settings.hide_on_mobile %} divider--desktop-only{% endif %}">
 
 {% stylesheet %}
   .divider {
@@ -6,8 +6,12 @@
     border: none;
     border-top: 0.6px solid var(--brown-14);
   }
+  .divider--desktop-only {
+    display: none;
+  }
   @media screen and (min-width: 990px) {
     .divider {
+      display: block;
       margin: 0 var(--page-gutter);
     }
   }
@@ -17,6 +21,9 @@
 {
   "name": "Divider",
   "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "checkbox", "id": "hide_on_mobile", "label": "Hide on mobile", "default": false }
+  ],
   "presets": [{ "name": "Divider" }]
 }
 {% endschema %}

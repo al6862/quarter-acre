@@ -1,0 +1,277 @@
+{% assign row_labels = section.settings.labels | newline_to_br | split: '<br />' %}
+
+<scroll-row class="setup-compare">
+  <div class="setup-compare__intro">
+    <p class="setup-compare__eyebrow">{{ section.settings.eyebrow }}</p>
+    <h2 class="setup-compare__heading">{{ section.settings.heading }}</h2>
+  </div>
+
+  <setup-options class="setup-compare__grid" data-track style="--setup-count: {{ section.blocks.size }}; --setup-rows: {{ row_labels.size | plus: 3 }};">
+    <div class="setup-compare__column setup-compare__labels" aria-hidden="true">
+      <div class="setup-compare__spacer"></div>
+      {% for row_label in row_labels %}
+        <p class="setup-compare__row">{{ row_label }}</p>
+      {% endfor %}
+    </div>
+
+    {% for block in section.blocks %}
+      {%- liquid
+        assign values = block.settings.values | newline_to_br | split: '<br />'
+        assign option_value = block.settings.option_value
+        assign selected = false
+        if option_value != blank and option_value == product.selected_or_first_available_variant.option1
+          assign selected = true
+        endif
+      -%}
+      <div class="setup-compare__column setup-compare__tile{% if selected %} selected{% endif %}" {{ block.shopify_attributes }}>
+        <div class="setup-compare__media">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 760 | image_tag: loading: 'lazy' }}
+          {% endif %}
+        </div>
+        <div class="setup-compare__title-group">
+          <h3 class="setup-compare__title">{{ block.settings.title }}</h3>
+          {% if block.settings.subtitle != blank %}
+            <p class="setup-compare__subtitle">{{ block.settings.subtitle }}</p>
+          {% endif %}
+        </div>
+        {% for value in values %}
+          {% assign row_label = row_labels[forloop.index0] %}
+          <p class="setup-compare__row">
+            <span class="setup-compare__row-label">{{ row_label }}</span>
+            <span class="setup-compare__value">{{ value }}</span>
+          </p>
+        {% endfor %}
+        <div class="setup-compare__action">
+          {% if option_value != blank %}
+            <button class="setup-compare__select" data-option-value="{{ option_value | escape }}">Select This Set Up</button>
+            <span class="setup-compare__selected">Selected</span>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </setup-options>
+
+  <div class="scroll-row__controls">
+    <button class="scroll-row__control" data-action="prev" aria-label="Previous">{{ 'arrow-left.svg' | inline_asset_content }}</button>
+    <button class="scroll-row__control" data-action="next" aria-label="Next">{{ 'arrow-right.svg' | inline_asset_content }}</button>
+  </div>
+</scroll-row>
+
+{% stylesheet %}
+  .setup-compare {
+    display: block;
+    position: relative;
+    padding: 3.125rem 0;
+    color: var(--brown);
+    letter-spacing: 0.01em;
+  }
+  @media screen and (min-width: 990px) {
+    .setup-compare {
+      padding: 0 var(--page-gutter);
+    }
+  }
+
+  .setup-compare__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0 0.875rem 2rem;
+  }
+  @media screen and (min-width: 990px) {
+    .setup-compare__intro {
+      position: absolute;
+      top: 0;
+      left: var(--page-gutter);
+      width: 16.0625rem;
+      padding: 1.25rem 0 0;
+    }
+  }
+  .setup-compare__eyebrow {
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+  }
+  .setup-compare__heading {
+    font-weight: 400;
+    font-size: 1.625rem;
+    line-height: 128%;
+    letter-spacing: -0.03em;
+  }
+  @media screen and (min-width: 990px) {
+    .setup-compare__heading {
+      max-width: 14rem;
+      font-size: 1.75rem;
+    }
+  }
+
+  .setup-compare__grid {
+    display: flex;
+    gap: 1.25rem;
+    padding: 0 0.875rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 0.875rem;
+    scrollbar-width: none;
+  }
+  .setup-compare__grid::-webkit-scrollbar {
+    display: none;
+  }
+  @media screen and (min-width: 990px) {
+    .setup-compare__grid {
+      display: grid;
+      grid-template-columns: 16.0625rem repeat(var(--setup-count), minmax(0, 1fr));
+      grid-template-rows: repeat(var(--setup-rows), auto);
+      gap: 0 1.25rem;
+      padding: 0;
+      overflow: visible;
+    }
+  }
+
+  .setup-compare__labels {
+    display: none;
+  }
+  .setup-compare__tile {
+    flex: 0 0 18.75rem;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem;
+    border: 1px solid transparent;
+  }
+  @media screen and (min-width: 990px) {
+    .setup-compare__column {
+      display: grid;
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+    }
+    .setup-compare__labels {
+      padding: 0.75rem 0;
+      border: 1px solid transparent;
+    }
+    .setup-compare__spacer {
+      grid-row: span 2;
+    }
+  }
+  .setup-compare__tile.selected {
+    border-color: var(--brown);
+    background-color: var(--eggshell);
+  }
+
+  .setup-compare__media {
+    aspect-ratio: 379 / 288;
+    margin-bottom: 1.25rem;
+  }
+  .setup-compare__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .setup-compare__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-bottom: 0.75rem;
+  }
+  .setup-compare__title {
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 128%;
+    letter-spacing: -0.03em;
+  }
+  .setup-compare__subtitle {
+    color: var(--brown-70);
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+  @media screen and (min-width: 990px) {
+    .setup-compare__title {
+      font-size: 1.5rem;
+    }
+    .setup-compare__subtitle {
+      display: none;
+    }
+  }
+
+  .setup-compare__row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--brown-10);
+    border-bottom: 1px solid var(--brown-10);
+    margin-bottom: -1px;
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+  .setup-compare__row-label {
+    flex: 0 0 auto;
+    color: var(--brown-70);
+    font-size: 0.75rem;
+  }
+  .setup-compare__value {
+    text-align: right;
+  }
+  .setup-compare__labels .setup-compare__row {
+    font-weight: 500;
+    font-size: 0.75rem;
+  }
+  @media screen and (min-width: 990px) {
+    .setup-compare__row-label {
+      display: none;
+    }
+    .setup-compare__value {
+      text-align: left;
+    }
+  }
+
+  .setup-compare__action {
+    padding-top: 1.25rem;
+    text-align: right;
+  }
+  .setup-compare__select,
+  .setup-compare__selected {
+    color: var(--brown);
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 145%;
+    letter-spacing: 0.01em;
+    text-decoration: underline;
+  }
+  .setup-compare__select {
+    cursor: pointer;
+  }
+  .setup-compare__selected {
+    color: var(--brown-70);
+  }
+  .setup-compare__tile.selected .setup-compare__select,
+  .setup-compare__tile:not(.selected) .setup-compare__selected {
+    display: none;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Setup Compare",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "textarea", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "labels", "label": "Row labels", "info": "One per line" }
+  ],
+  "blocks": [
+    {
+      "type": "setup",
+      "name": "Setup",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "info": "Shown on mobile" },
+        { "type": "textarea", "id": "values", "label": "Values", "info": "One per line, in the same order as the row labels" },
+        { "type": "text", "id": "option_value", "label": "Run option", "info": "Must match the product's option value exactly, e.g. No Run. Leave blank if it can't be selected yet." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Setup Compare" }]
+}
+{% endschema %}
