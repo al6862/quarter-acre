@@ -1,4 +1,4 @@
-<split-slider class="split-slider">
+<split-slider class="split-slider{% if section.settings.image_position == 'left' %} split-slider--image-left{% endif %}">
     <div class="split-slider__content">
         <div class="split-slider__heading-group">
             {% if section.settings.eyebrow != blank %}
@@ -113,6 +113,13 @@
             flex: 0 0 calc(50% - 2rem);
             margin-right: 2rem;
         }
+        .split-slider--image-left .split-slider__media {
+            order: -1;
+            margin: 0 0 0 2rem;
+        }
+        .split-slider--image-left .split-slider__content {
+            padding: 1.25rem 2rem 0 5.9375rem;
+        }
     }
     .split-slider__slide:not(.active) {
         display: none;
@@ -171,7 +178,17 @@
     "settings": [
         {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Materials"},
         {"type": "text", "id": "heading", "label": "Heading"},
-        {"type": "richtext", "id": "text", "label": "Text"}
+        {"type": "richtext", "id": "text", "label": "Text"},
+        {
+            "type": "select",
+            "id": "image_position",
+            "label": "Image position",
+            "options": [
+                { "value": "right", "label": "Right" },
+                { "value": "left", "label": "Left" }
+            ],
+            "default": "right"
+        }
     ],
     "blocks": [
         {

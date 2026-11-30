@@ -168,7 +168,8 @@
       "settings": {
         "eyebrow": "Daily care",
         "heading": "From egg collection to cleaning, the daily upkeep take a few minutes.",
-        "text": "<p>The nesting box opens from the outside, so you collect eggs without going into the run. The roof panel lifts off and the side panels open wide for cleaning, and the surfaces wipe down with soap and water. The pop door runs on a UHMWPE cord that does not rot, stretch or fray in the weather, and neodymium magnets hold it shut.</p>"
+        "text": "<p>The nesting box opens from the outside, so you collect eggs without going into the run. The roof panel lifts off and the side panels open wide for cleaning, and the surfaces wipe down with soap and water. The pop door runs on a UHMWPE cord that does not rot, stretch or fray in the weather, and neodymium magnets hold it shut.</p>",
+        "image_position": "right"
       }
     },
     "hotspot_features_inside": {
@@ -235,7 +236,8 @@
       "settings": {
         "eyebrow": "Materials",
         "heading": "We looked past the usual coop materials for something better.",
-        "text": "<p>Most coops are built from untreated pine, thin plywood, and twisted chicken wire. We chose materials from boat building, decking, and saunas instead. These materials are made to hold up in rain, snow, and summer sun. A water-based, low-VOC finish protects the wood while keeping the materials inside your hens’ home simple.</p>"
+        "text": "<p>Most coops are built from untreated pine, thin plywood, and twisted chicken wire. We chose materials from boat building, decking, and saunas instead. These materials are made to hold up in rain, snow, and summer sun. A water-based, low-VOC finish protects the wood while keeping the materials inside your hens’ home simple.</p>",
+        "image_position": "right"
       }
     },
     "material_cards_main": {
@@ -413,6 +415,27 @@
       "type": "divider",
       "name": "Divider",
       "settings": {}
+    },
+    "split_slider_testimonial": {
+      "type": "split-slider",
+      "blocks": {
+        "slide_tester": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/c185cdc79b52e2cd0c77f167405dd36fb3b3439b.png",
+            "caption": "★ 5.0 Name Here"
+          }
+        }
+      },
+      "block_order": [
+        "slide_tester"
+      ],
+      "settings": {
+        "eyebrow": "From an early tester",
+        "heading": "“It arrived beautifully designed, but what really sold us was how easy it was to make it our own. Painting it to match our house made it feel less like a farm product and more like part of our home.”",
+        "text": "<p>Leila, Copake NY</p>",
+        "image_position": "left"
+      }
     },
     "product_sticky_nav_k4hKeG": {
       "type": "product-sticky-nav",
@@ -713,6 +736,57 @@
         "left_content": "<p>@Quarter.acre</p>",
         "right_content": "<p><a href=\"https://www.instagram.com/\" title=\"https://www.instagram.com/\">Follow</a></p>"
       }
+    },
+    "reviews_carousel_product": {
+      "type": "reviews-carousel",
+      "blocks": {
+        "review_megan_1": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_megan_2": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_megan_3": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        },
+        "review_megan_4": {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Up in one afternoon, and it looks good in the garden",
+            "text": "We had never kept chickens before. The panels came cut and drilled, so my son and I bolted the coop together in about half an hour.",
+            "author": "Megan R., Asheville, NC · Verified buyer · Coop with Run"
+          }
+        }
+      },
+      "block_order": [
+        "review_megan_1",
+        "review_megan_2",
+        "review_megan_3",
+        "review_megan_4"
+      ],
+      "settings": {
+        "product": "the-chicken-coop",
+        "button_label": "Write A Review"
+      }
     }
   },
   "order": [
@@ -727,6 +801,8 @@
     "setup_compare_runs",
     "tabbed_images_dimensions",
     "divider_eAE3nY",
+    "split_slider_testimonial",
+    "reviews_carousel_product",
     "product_sticky_nav_k4hKeG",
     "split_media_content_QR4QAX",
     "split_media_content_prfcyG",
