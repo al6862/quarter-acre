@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "about_gallery": {
+      "type": "about-gallery",
+      "blocks": {
+        "photo_1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-04-29_at_6.32.00_AM_3_4b4641f7-7d09-4df8-b5a5-a9ed384463e5.png",
+            "caption": "Co-founder, Leila Bartholet, tests out our first coop prototype"
+          }
+        },
+        "photo_2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-04-29_at_6.32.00_AM_2.png",
+            "caption": "Co-founder, Leila Bartholet, tests out our first coop prototype"
+          }
+        },
+        "photo_3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/3.png",
+            "caption": "Co-founder, Leila Bartholet, tests out our first coop prototype"
+          }
+        },
+        "photo_4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/4.png",
+            "caption": "Co-founder, Leila Bartholet, tests out our first coop prototype"
+          }
+        },
+        "photo_8gKmKe": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/5.png",
+            "caption": "Co-founder, Leila Bartholet, tests out our first coop prototype"
+          }
+        },
+        "photo_ctByYA": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/6.png",
+            "caption": "Co-founder, Leila Bartholet, tests out our first coop prototype"
+          }
+        },
+        "photo_7xxNex": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/7.png",
+            "caption": "Co-founder, Leila Bartholet, tests out our first coop prototype"
+          }
+        },
+        "photo_KAbFH3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/8.png",
+            "caption": "Co-founder, Leila Bartholet, tests out our first coop prototype"
+          }
+        }
+      },
+      "block_order": [
+        "photo_1",
+        "photo_2",
+        "photo_3",
+        "photo_4",
+        "photo_8gKmKe",
+        "photo_ctByYA",
+        "photo_7xxNex",
+        "photo_KAbFH3"
+      ],
+      "settings": {
+        "label": "About Us",
+        "text": "<p>We’re four co-founders with backgrounds in architecture, furniture design, creative direction, and community organizing, brought together by a shared appreciation for thoughtful design and a love of life upstate.</p><p>The idea began with something simple: we wanted to make something beautiful that we’d be happy to have in our own yards. Something well considered, made to last, and designed with the same care as the rest of our homes.</p><p>But it’s about more than the object itself. We believe a backyard can be a place for a little more connection — to the land, to the rhythms of everyday life, and to the people around us. We hope to make things that bring a bit of joy to the ordinary and give people another reason to gather.</p>"
+      }
+    }
+  },
+  "order": [
+    "about_gallery"
+  ]
+}
