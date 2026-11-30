@@ -487,3 +487,24 @@ class AnnouncementBar extends HTMLElement {
 }
 
 customElements.define('announcement-bar', AnnouncementBar);
+
+class SplitSlider extends HTMLElement {
+  constructor() {
+    super();
+    this.index = 0;
+    this.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-action]');
+      if (!button) return;
+      this.show(this.index + (button.dataset.action === 'next' ? 1 : -1));
+    });
+  }
+
+  show(index) {
+    const slides = this.querySelectorAll('.split-slider__slide');
+    slides[this.index].classList.remove('active');
+    this.index = (index + slides.length) % slides.length;
+    slides[this.index].classList.add('active');
+  }
+}
+
+customElements.define('split-slider', SplitSlider);

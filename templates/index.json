@@ -69,10 +69,46 @@
         "compare_button_text": "Compare Setups",
         "compare_button_url": "shopify://pages/about"
       }
+    },
+    "split_slider_y9Hygh": {
+      "type": "split-slider",
+      "blocks": {
+        "slide_m4qDnW": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/16029885465bbb509a316ee7234abd182ed5afc0.jpg",
+            "caption": "Testing"
+          }
+        },
+        "slide_WacwjU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6.png",
+            "caption": "Untreated Pine"
+          }
+        }
+      },
+      "block_order": [
+        "slide_m4qDnW",
+        "slide_WacwjU"
+      ],
+      "name": "Split Slider",
+      "settings": {
+        "eyebrow": "Materials",
+        "heading": "We looked past the usual coop materials for something better.",
+        "text": "<p>Most coops are built from untreated pine, thin plywood and twisted chicken wire. We chose materials from boat building, decking and saunas instead, because they last for years outside in rain, snow and summer sun, and they are better for your hens.</p>"
+      }
+    },
+    "divider_6A7q3H": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {}
     }
   },
   "order": [
     "full_bleed_media_AHwzdM",
-    "product_grid_xfLn9C"
+    "product_grid_xfLn9C",
+    "divider_6A7q3H",
+    "split_slider_y9Hygh"
   ]
 }
