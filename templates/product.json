@@ -150,12 +150,13 @@
           "type": "slide",
           "settings": {
             "image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6_1072b6fa-2e6b-41b2-b28a-94721ea8a69d.png",
-            "caption": ""
+            "caption": "Egg Collection"
           }
         },
         "slide_egg_collection": {
           "type": "slide",
           "settings": {
+            "image": "shopify://shop_images/Screenshot_2023-07-13_at_9.36_9.jpg",
             "caption": "Egg Collection"
           }
         }
@@ -208,6 +209,82 @@
         "front_label": "Front",
         "back_label": "Back"
       }
+    },
+    "split_slider_materials": {
+      "type": "split-slider",
+      "blocks": {
+        "slide_bfrnFW": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-04-29_at_12.22.07_PM_1.png",
+            "caption": ""
+          }
+        },
+        "slide_WacwjU": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6.png",
+            "caption": "Untreated Pine"
+          }
+        }
+      },
+      "block_order": [
+        "slide_bfrnFW",
+        "slide_WacwjU"
+      ],
+      "settings": {
+        "eyebrow": "Materials",
+        "heading": "We looked past the usual coop materials for something better.",
+        "text": "<p>Most coops are built from untreated pine, thin plywood, and twisted chicken wire. We chose materials from boat building, decking, and saunas instead. These materials are made to hold up in rain, snow, and summer sun. A water-based, low-VOC finish protects the wood while keeping the materials inside your hens’ home simple.</p>"
+      }
+    },
+    "material_cards_main": {
+      "type": "material-cards",
+      "blocks": {
+        "card_latch": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-09-25_at_1.34.39_PM_2.png",
+            "eyebrow": "The Latch",
+            "heading": "A simple, but solid latch system",
+            "checks": "Easy to open and close\nBuilt for everyday use\nDesigned to hold up outdoors\nResists rot and stays straight in wet weather"
+          }
+        },
+        "card_floor": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/a.png",
+            "eyebrow": "The Floor",
+            "heading": "Plastic floor made for easy cleanups",
+            "checks": "Smooth surface wipes clean\nWater-resistant and easy to maintain\nLess fuss when it’s time to clean the coop\nMakes routine cleanouts easier"
+          }
+        },
+        "card_run": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/mesh.png",
+            "eyebrow": "The Run",
+            "heading": "Black powder-coated steel mesh",
+            "checks": "Welded 1 mm steel wire\nWelded at every crossing, so it cannot be pulled apart like chicken wire\nSealed with a baked-on powder coat\nBlack, so you see your hens instead of a cage"
+          }
+        },
+        "card_hardware": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/steel.png",
+            "eyebrow": "The Hardware",
+            "heading": "Stainless steel throughout",
+            "checks": "Every hinge, latch, bolt and screw\nNo rust and no streaks on the wood\nResists the mild acid in thermally modified wood, which corrodes ordinary steel\nNeodymium magnets hold the pop door shut"
+          }
+        }
+      },
+      "block_order": [
+        "card_latch",
+        "card_floor",
+        "card_run",
+        "card_hardware"
+      ],
+      "settings": {}
     },
     "product_sticky_nav_k4hKeG": {
       "type": "product-sticky-nav",
@@ -515,6 +592,8 @@
     "hotspot_features_how",
     "split_slider_daily_care",
     "hotspot_features_inside",
+    "split_slider_materials",
+    "material_cards_main",
     "product_sticky_nav_k4hKeG",
     "split_media_content_QR4QAX",
     "split_media_content_prfcyG",
