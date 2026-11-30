@@ -126,6 +126,13 @@
         </div>
       {% endif %}
 
+      {% if section.settings.video != blank %}
+        <div class="footer__coop">
+          <span class="footer__coop-caption">Live from Our Coop</span>
+          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, image_size: '384x', class: 'footer__coop-video' }}
+        </div>
+      {% endif %}
+
       <div class="footer__policies-credits">
         <div class="footer__policies">
           {% for policy in shop.policies %}
@@ -355,6 +362,23 @@
     }
   }
 
+  .footer__coop {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 12rem;
+  }
+  .footer__coop-caption {
+    font-weight: 500;
+    font-size: 0.75rem;
+  }
+  .footer__coop-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 192 / 88.3;
+    object-fit: cover;
+    background-color: var(--eggshell);
+  }
 
   .footer__policies-credits {
     grid-column: 1 / -1;
