@@ -17,22 +17,22 @@
     <table class="comparison__table">
       <thead>
         <tr>
-          <td></td>
-          <th scope="col">{{ section.settings.ours_label }}</th>
-          <th scope="col">{{ section.settings.theirs_label }}</th>
+          <td class="comparison__label"></td>
+          <th class="comparison__value" scope="col">{{ section.settings.ours_label }}</th>
+          <th class="comparison__value" scope="col">{{ section.settings.theirs_label }}</th>
         </tr>
       </thead>
       <tbody>
         {% for block in section.blocks %}
           <tr {{ block.shopify_attributes }}>
-            <th scope="row">{{ block.settings.label }}</th>
-            <td>
+            <th class="comparison__label" scope="row">{{ block.settings.label }}</th>
+            <td class="comparison__value">
               <span class="comparison__cell">
                 <span class="comparison__icon" aria-label="Yes">{{ 'icon-check-green.svg' | inline_asset_content }}</span>
                 {{ block.settings.ours }}
               </span>
             </td>
-            <td>
+            <td class="comparison__value">
               <span class="comparison__cell">
                 <span class="comparison__icon comparison__icon--cross" aria-label="No">{{ 'icon-cross-red.svg' | inline_asset_content }}</span>
                 {{ block.settings.theirs }}
@@ -100,49 +100,55 @@
     line-height: 150%;
   }
 
+  .comparison__table-wrapper {
+    margin-top: 2.5rem;
+  }
   @media screen and (min-width: 990px) {
     .comparison__table-wrapper {
       flex: 0 0 50%;
+      margin-top: 0;
       padding: 3.5625rem 3.75rem 0;
     }
   }
+
   .comparison__table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
     font-size: 0.8125rem;
     line-height: 145%;
   }
-  .comparison__table :is(th, td) {
-    padding: 1.75rem 1rem 1.75rem 0;
+  .comparison__table th,
+  .comparison__table td {
+    padding: 0.75rem 0.5rem;
     text-align: left;
-    vertical-align: middle;
-  }
-  .comparison__table :is(th, td):last-child {
-    padding-right: 0;
+    vertical-align: top;
   }
   .comparison__table th {
     font-weight: 500;
     font-size: 0.75rem;
   }
-  .comparison__table thead :is(th, td) {
-    padding-top: 0;
+  .comparison__table tr {
+    border-bottom: 1px solid var(--brown-10);
   }
-  .comparison__table tbody th {
-    width: 6.3125rem;
-  }
-  .comparison__table tbody tr {
+  .comparison__table thead tr {
     border-top: 1px solid var(--brown-10);
   }
-  .comparison__table tbody tr:last-child {
-    border-bottom: 1px solid var(--brown-10);
+  .comparison__label {
+    width: 5.25rem;
+  }
+  .comparison__value {
+    border-left: 1px solid var(--brown-10);
   }
   .comparison__cell {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 0.5rem;
   }
   .comparison__icon {
     flex: 0 0 1.5rem;
+    width: 1.5rem;
     height: 1.5rem;
     display: flex;
     align-items: center;
@@ -151,6 +157,31 @@
   }
   .comparison__icon--cross svg {
     transform: rotate(45deg);
+  }
+
+  @media screen and (min-width: 990px) {
+    .comparison__table th,
+    .comparison__table td {
+      padding: 1.75rem 1rem 1.75rem 0;
+      vertical-align: middle;
+    }
+    .comparison__table thead th,
+    .comparison__table thead td {
+      padding-top: 0;
+    }
+    .comparison__table thead tr {
+      border-top: none;
+    }
+    .comparison__label {
+      width: 6.3125rem;
+    }
+    .comparison__value {
+      border-left: none;
+    }
+    .comparison__cell {
+      flex-direction: row;
+      align-items: center;
+    }
   }
 {% endstylesheet %}
 

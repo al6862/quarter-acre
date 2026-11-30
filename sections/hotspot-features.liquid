@@ -8,6 +8,15 @@
 -%}
 
 <hotspot-features class="hotspot-features" data-view="front">
+  <div class="hotspot-features__header">
+    {% if section.settings.eyebrow != blank %}
+      <p class="hotspot-features__eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      <h2 class="hotspot-features__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+  </div>
+
   <div class="hotspot-features__media">
     {% if image != blank %}
       {{ image | image_url: width: 1400 | image_tag: class: 'hotspot-features__image', data-view: 'front', loading: 'lazy', sizes: '(min-width: 990px) 48vw, 100vw' }}
@@ -26,59 +35,62 @@
     {% endif %}
   </div>
 
-  <div class="hotspot-features__content">
-    <div class="hotspot-features__header">
-      {% if section.settings.eyebrow != blank %}
-        <p class="hotspot-features__eyebrow">{{ section.settings.eyebrow }}</p>
-      {% endif %}
-      {% if section.settings.heading != blank %}
-        <h2 class="hotspot-features__heading">{{ section.settings.heading }}</h2>
-      {% endif %}
-    </div>
-
-    <ol class="hotspot-features__list">
-      {% for block in section.blocks %}
-        <li class="hotspot-features__item" {{ block.shopify_attributes }}>
-          <button class="hotspot-features__item-heading{% if forloop.first %} active{% endif %}" data-feature="{{ forloop.index }}">
-            <span class="hotspot-features__number">{{ forloop.index }}</span>
-            {{ block.settings.title }}
-          </button>
-          {% if block.settings.text != blank %}
-            <p class="hotspot-features__item-text">{{ block.settings.text }}</p>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ol>
-  </div>
+  <ol class="hotspot-features__list">
+    {% for block in section.blocks %}
+      <li class="hotspot-features__item" {{ block.shopify_attributes }}>
+        <button class="hotspot-features__item-heading{% if forloop.first %} active{% endif %}" data-feature="{{ forloop.index }}">
+          <span class="hotspot-features__number">{{ forloop.index }}</span>
+          {{ block.settings.title }}
+        </button>
+        {% if block.settings.text != blank %}
+          <p class="hotspot-features__item-text">{{ block.settings.text }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ol>
 </hotspot-features>
 
 {% stylesheet %}
   .hotspot-features {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.25rem;
     padding: 3.125rem 0.875rem;
     color: var(--brown);
     letter-spacing: 0.01em;
   }
   @media screen and (min-width: 990px) {
     .hotspot-features {
-      flex-direction: row;
-      align-items: flex-start;
-      gap: 0;
-      padding: 0;
+      display: grid;
+      grid-template-columns: calc(50% - 2rem) 1fr;
+      grid-template-rows: auto 1fr;
+      align-items: start;
+      gap: 1.25rem 0;
+      padding: 0 0 0 2rem;
+    }
+    .hotspot-features__header,
+    .hotspot-features__list {
+      grid-column: 2;
+      width: 100%;
+      max-width: 39.5625rem;
+      padding-left: 5.9375rem;
+      padding-right: 2rem;
+    }
+    .hotspot-features__header {
+      padding-top: 1.25rem;
     }
   }
 
   .hotspot-features__media {
     position: relative;
-    aspect-ratio: 688 / 735;
+    aspect-ratio: 374 / 400;
     overflow: hidden;
   }
   @media screen and (min-width: 990px) {
     .hotspot-features__media {
-      flex: 0 0 calc(50% - 2rem);
-      margin-left: 2rem;
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      aspect-ratio: 688 / 735;
     }
   }
   .hotspot-features__image {
@@ -161,20 +173,6 @@
     border-color: var(--brown);
   }
 
-  .hotspot-features__content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-  }
-  @media screen and (min-width: 990px) {
-    .hotspot-features__content {
-      flex: 1 1 0;
-      padding: 1.25rem 2rem 0 5.9375rem;
-    }
-    .hotspot-features__content > * {
-      max-width: 31.625rem;
-    }
-  }
   .hotspot-features__header {
     display: flex;
     flex-direction: column;

@@ -96,6 +96,13 @@
         "shipping_note": "Expected to ship April 1, 2027"
       }
     },
+    "divider_3VB4yM": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
     "hotspot_features_how": {
       "type": "hotspot-features",
       "blocks": {
@@ -143,6 +150,13 @@
         "back_label": "Back"
       }
     },
+    "divider_eAE3nY": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
     "split_slider_daily_care": {
       "type": "split-slider",
       "blocks": {
@@ -169,7 +183,14 @@
         "eyebrow": "Daily care",
         "heading": "From egg collection to cleaning, the daily upkeep take a few minutes.",
         "text": "<p>The nesting box opens from the outside, so you collect eggs without going into the run. The roof panel lifts off and the side panels open wide for cleaning, and the surfaces wipe down with soap and water. The pop door runs on a UHMWPE cord that does not rot, stretch or fray in the weather, and neodymium magnets hold it shut.</p>",
-        "image_position": "right"
+        "image_position": "right",
+        "mobile_layout": "text-first"
+      }
+    },
+    "divider_product_1": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
       }
     },
     "hotspot_features_inside": {
@@ -211,6 +232,12 @@
         "back_label": "Back"
       }
     },
+    "divider_product_2": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
     "split_slider_materials": {
       "type": "split-slider",
       "blocks": {
@@ -237,7 +264,8 @@
         "eyebrow": "Materials",
         "heading": "We looked past the usual coop materials for something better.",
         "text": "<p>Most coops are built from untreated pine, thin plywood, and twisted chicken wire. We chose materials from boat building, decking, and saunas instead. These materials are made to hold up in rain, snow, and summer sun. A water-based, low-VOC finish protects the wood while keeping the materials inside your hens’ home simple.</p>",
-        "image_position": "right"
+        "image_position": "right",
+        "mobile_layout": "no-image"
       }
     },
     "material_cards_main": {
@@ -288,10 +316,11 @@
       ],
       "settings": {}
     },
-    "divider_3VB4yM": {
+    "divider_product_3": {
       "type": "divider",
-      "name": "Divider",
-      "settings": {}
+      "settings": {
+        "hide_on_mobile": false
+      }
     },
     "comparison_plywood": {
       "type": "comparison-table",
@@ -334,6 +363,12 @@
         "theirs_label": "Ordinary exterior plywood"
       }
     },
+    "divider_product_4": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
     "setup_compare_runs": {
       "type": "setup-compare",
       "blocks": {
@@ -343,8 +378,8 @@
             "image": "shopify://shop_images/run.png",
             "title": "Standard Run",
             "values": "A good starting point for most flocks\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
-            "link": "",
-            "selected": true
+            "subtitle": "7.4 ft of extra room to roam",
+            "option_value": "Include Run"
           }
         },
         "setup_no_run": {
@@ -353,8 +388,8 @@
             "image": "shopify://shop_images/run.png",
             "title": "No Run",
             "values": "Free-ranging hens or a run you already have\n4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
-            "link": "",
-            "selected": false
+            "subtitle": "For free-ranging hens or an existing run",
+            "option_value": "No Run"
           }
         },
         "setup_extended": {
@@ -363,8 +398,8 @@
             "image": "shopify://shop_images/run.png",
             "title": "Extended Run",
             "values": "Bigger flocks or more room to roam\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
-            "link": "",
-            "selected": false
+            "subtitle": "9.2 ft for bigger flocks",
+            "option_value": ""
           }
         }
       },
@@ -377,6 +412,12 @@
         "eyebrow": "Built for Your Flock",
         "heading": "Choose the run that fits your chickens, your space, and how you keep them.",
         "labels": "Best for\nFlock size\nCoop floor\nRun floor\nTotal floor\nRun length\nOverall length\nWidth x height\nPrice"
+      }
+    },
+    "divider_product_5": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
       }
     },
     "tabbed_images_dimensions": {
@@ -411,10 +452,11 @@
       ],
       "settings": {}
     },
-    "divider_eAE3nY": {
+    "divider_product_6": {
       "type": "divider",
-      "name": "Divider",
-      "settings": {}
+      "settings": {
+        "hide_on_mobile": true
+      }
     },
     "split_slider_testimonial": {
       "type": "split-slider",
@@ -437,47 +479,10 @@
         "image_position": "left"
       }
     },
-    "media_gallery_yh84P8": {
-      "type": "media-gallery",
-      "blocks": {
-        "slide_HNzN3E": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/0177930ce273bdd1ff8339a36a10179d1ef6f91e.jpg",
-            "link": "https://www.instagram.com/human.nyc/"
-          }
-        },
-        "slide_XnYcJD": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/745dc879300011f53ec3e258bd7fbd8b299309ef.jpg",
-            "link": ""
-          }
-        },
-        "slide_WihdxT": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/16029885465bbb509a316ee7234abd182ed5afc0.jpg",
-            "link": ""
-          }
-        },
-        "slide_tTBDPW": {
-          "type": "slide",
-          "settings": {
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "slide_HNzN3E",
-        "slide_XnYcJD",
-        "slide_WihdxT",
-        "slide_tTBDPW"
-      ],
-      "name": "Media Gallery",
+    "divider_product_7": {
+      "type": "divider",
       "settings": {
-        "left_content": "<p>@Quarter.acre</p>",
-        "right_content": "<p><a href=\"https://www.instagram.com/\" title=\"https://www.instagram.com/\">Follow</a></p>"
+        "hide_on_mobile": false
       }
     },
     "reviews_carousel_product": {
@@ -529,6 +534,12 @@
       "settings": {
         "product": "the-chicken-coop",
         "button_label": "Write A Review"
+      }
+    },
+    "divider_product_8": {
+      "type": "divider",
+      "settings": {
+        "hide_on_mobile": false
       }
     },
     "product_faq_main": {
@@ -590,43 +601,55 @@
         "footer": "<p>Your question not here? <a href=\"/pages/contact\">Contact Us</a></p>"
       }
     },
-    "divider_product_1": {
-      "type": "divider",
-      "settings": {}
-    },
-    "divider_product_2": {
-      "type": "divider",
-      "settings": {}
-    },
-    "divider_product_3": {
-      "type": "divider",
-      "settings": {}
-    },
-    "divider_product_4": {
-      "type": "divider",
-      "settings": {}
-    },
-    "divider_product_5": {
-      "type": "divider",
-      "settings": {}
-    },
-    "divider_product_6": {
-      "type": "divider",
-      "settings": {
-        "hide_on_mobile": true
-      }
-    },
-    "divider_product_7": {
-      "type": "divider",
-      "settings": {}
-    },
-    "divider_product_8": {
-      "type": "divider",
-      "settings": {}
-    },
     "divider_product_9": {
       "type": "divider",
-      "settings": {}
+      "settings": {
+        "hide_on_mobile": false
+      }
+    },
+    "media_gallery_yh84P8": {
+      "type": "media-gallery",
+      "blocks": {
+        "slide_HNzN3E": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/0177930ce273bdd1ff8339a36a10179d1ef6f91e.jpg",
+            "link": "https://www.instagram.com/human.nyc/"
+          }
+        },
+        "slide_XnYcJD": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/745dc879300011f53ec3e258bd7fbd8b299309ef.jpg",
+            "link": ""
+          }
+        },
+        "slide_WihdxT": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/16029885465bbb509a316ee7234abd182ed5afc0.jpg",
+            "link": ""
+          }
+        },
+        "slide_tTBDPW": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2026-04-29_at_12.22.07_PM_1.png",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_HNzN3E",
+        "slide_XnYcJD",
+        "slide_WihdxT",
+        "slide_tTBDPW"
+      ],
+      "name": "Media Gallery",
+      "settings": {
+        "left_content": "<p>@Quarter.acre</p>",
+        "right_content": "<p><a href=\"https://www.instagram.com/\" title=\"https://www.instagram.com/\">Follow</a></p>"
+      }
     }
   },
   "order": [

@@ -1,4 +1,4 @@
-<split-slider class="split-slider{% if section.settings.image_position == 'left' %} split-slider--image-left{% endif %}">
+<split-slider class="split-slider{% if section.settings.image_position == 'left' %} split-slider--image-left{% endif %} split-slider--mobile-{{ section.settings.mobile_layout }}">
     <div class="split-slider__content">
         <div class="split-slider__heading-group">
             {% if section.settings.eyebrow != blank %}
@@ -106,7 +106,23 @@
         overflow: hidden;
     }
 
+    .split-slider--mobile-text-first .split-slider__media {
+        order: 0;
+    }
+    .split-slider--mobile-no-image {
+        padding-bottom: 2rem;
+    }
+    .split-slider--mobile-no-image .split-slider__media {
+        display: none;
+    }
+
     @media screen and (min-width: 990px) {
+        .split-slider--mobile-no-image {
+            padding-bottom: 0;
+        }
+        .split-slider--mobile-no-image .split-slider__media {
+            display: block;
+        }
         .split-slider__media {
             aspect-ratio: 688/735;
             order: 0;
@@ -133,7 +149,6 @@
         position: absolute;
         left: 0.75rem;
         bottom: 0.75rem;
-        /* padding: 0.1875rem 0.375rem; */
         padding: 0.25rem 0.375rem 0.125rem;
         background-color: var(--white);
         color: var(--brown);
@@ -188,6 +203,17 @@
                 { "value": "left", "label": "Left" }
             ],
             "default": "right"
+        },
+        {
+            "type": "select",
+            "id": "mobile_layout",
+            "label": "Mobile layout",
+            "options": [
+                { "value": "image-first", "label": "Image above text" },
+                { "value": "text-first", "label": "Text above image" },
+                { "value": "no-image", "label": "Text only" }
+            ],
+            "default": "image-first"
         }
     ],
     "blocks": [

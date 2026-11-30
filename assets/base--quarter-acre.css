@@ -252,3 +252,25 @@ button[type="button"]:hover, .button:hover {
   text-align: left !important;
   margin: 0 0 2rem !important;
 }
+
+.scroll-row__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0 0.875rem;
+}
+.scroll-row__control {
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--white);
+  cursor: pointer;
+}
+@media screen and (min-width: 990px) {
+  .scroll-row__controls {
+    display: none;
+  }
+}
