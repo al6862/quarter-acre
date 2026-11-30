@@ -601,3 +601,18 @@ class HotspotFeatures extends HTMLElement {
 }
 
 customElements.define('hotspot-features', HotspotFeatures);
+
+class TabbedImages extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const tab = event.target.closest('button[data-tab]');
+      if (!tab) return;
+      this.querySelectorAll('[data-tab]').forEach((element) => {
+        element.classList.toggle('active', element.dataset.tab === tab.dataset.tab);
+      });
+    });
+  }
+}
+
+customElements.define('tabbed-images', TabbedImages);

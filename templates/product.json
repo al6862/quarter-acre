@@ -377,6 +377,38 @@
         "labels": "Best for\nFlock size\nCoop floor\nRun floor\nTotal floor\nRun length\nOverall length\nWidth x height\nPrice"
       }
     },
+    "tabbed_images_dimensions": {
+      "type": "tabbed-images",
+      "blocks": {
+        "tab_coop": {
+          "type": "tab",
+          "settings": {
+            "label": "Coop",
+            "image": "shopify://shop_images/Screenshot_2026-09-25_at_1.43.41_PM_1.png"
+          }
+        },
+        "tab_coop_run": {
+          "type": "tab",
+          "settings": {
+            "label": "Coop with Run",
+            "image": "shopify://shop_images/original_4a6a255a851fa344d2f5510107075c66_1.png"
+          }
+        },
+        "tab_coop_extended": {
+          "type": "tab",
+          "settings": {
+            "label": "Coop Extended Run",
+            "image": "shopify://shop_images/Screenshot_2026-09-25_at_1.43.41_PM_1.png"
+          }
+        }
+      },
+      "block_order": [
+        "tab_coop",
+        "tab_coop_run",
+        "tab_coop_extended"
+      ],
+      "settings": {}
+    },
     "divider_eAE3nY": {
       "type": "divider",
       "name": "Divider",
@@ -693,6 +725,7 @@
     "divider_3VB4yM",
     "comparison_plywood",
     "setup_compare_runs",
+    "tabbed_images_dimensions",
     "divider_eAE3nY",
     "product_sticky_nav_k4hKeG",
     "split_media_content_QR4QAX",
