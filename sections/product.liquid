@@ -302,6 +302,25 @@
       {% endfor %}
     </div>
   </div>
+  <sticky-cta class="product__sticky">
+    <div class="product__sticky-info">
+      {% assign sticky_image = product.metafields.custom.product_sticky_nav_thumbnail.value | default: current_variant.featured_image | default: product.featured_image %}
+      {% if sticky_image != blank %}
+        {{ sticky_image | image_url: width: 160 | image_tag: class: 'product__sticky-image', loading: 'lazy', alt: '' }}
+      {% endif %}
+      <div class="product__sticky-text">
+        <p class="product__sticky-title">{{ product.title }}</p>
+        {% unless product.has_only_default_variant %}
+          <p class="product__sticky-variant">with {{ current_variant.title }}</p>
+        {% endunless %}
+      </div>
+    </div>
+    <button class="product__atb product__sticky-button" type="submit" form="{{ form_id }}">
+      <span>{{ section.settings.button_label }}</span>
+      <span class="product__atb-dot" aria-hidden="true"></span>
+      <span class="product__price">{{ current_variant.price | money_without_trailing_zeros }}</span>
+    </button>
+  </sticky-cta>
 </product-info>
 
 {% stylesheet %}
@@ -794,6 +813,64 @@
   .product__material-nut {
     top: 16.88%;
     left: 15.83%;
+  }
+  .product__sticky {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem;
+    background-color: var(--eggshell);
+    color: var(--brown);
+    letter-spacing: 0.01em;
+    transform: translateY(100%);
+    visibility: hidden;
+    transition: transform 300ms ease-out, visibility 300ms ease-out;
+  }
+  .product__sticky.visible {
+    transform: none;
+    visibility: visible;
+  }
+  @media screen and (min-width: 990px) {
+    .product__sticky {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4375rem 1.25rem;
+    }
+  }
+  .product__sticky-info {
+    display: flex;
+    align-items: center;
+    gap: 1.125rem;
+  }
+  .product__sticky-image {
+    width: 4rem;
+    height: 2.75rem;
+    object-fit: contain;
+  }
+  .product__sticky-title {
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 128%;
+    letter-spacing: -0.03em;
+  }
+  .product__sticky-variant {
+    color: var(--brown-70);
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+  @media screen and (min-width: 990px) {
+    .product__sticky-title {
+      font-size: 1.75rem;
+    }
+    .product__sticky-button {
+      width: 27.5rem;
+    }
   }
 {% endstylesheet %}
 

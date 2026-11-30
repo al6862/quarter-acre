@@ -637,3 +637,21 @@ class SetupOptions extends HTMLElement {
 }
 
 customElements.define('setup-options', SetupOptions);
+
+class StickyCta extends HTMLElement {
+  connectedCallback() {
+    const mainButton = document.querySelector('.product__cta');
+    if (!mainButton) return;
+    this.observer = new IntersectionObserver(([entry]) => {
+      const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      this.classList.toggle('visible', scrolledPast);
+    });
+    this.observer.observe(mainButton);
+  }
+
+  disconnectedCallback() {
+    this.observer?.disconnect();
+  }
+}
+
+customElements.define('sticky-cta', StickyCta);

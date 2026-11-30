@@ -268,6 +268,7 @@ class ProductInfo extends HTMLElement {
       this.updateOptionValues(html);
       this.updateVariantInputs(variant?.id);
       this.updatePrice(html);
+      this.updateVariantTitle(html);
 
       this.productForm?.toggleSubmitButton(
         html.getElementById(`ProductSubmitButton-${this.dataset.section}`)?.hasAttribute('disabled'),
@@ -303,6 +304,13 @@ class ProductInfo extends HTMLElement {
     this.querySelectorAll('.product__price').forEach((price, i) => {
       if (prices[i]) price.innerHTML = prices[i].innerHTML;
     });
+  }
+
+  updateVariantTitle(html) {
+    const title = html.querySelector('.product__sticky-variant');
+    if (title && this.querySelector('.product__sticky-variant')) {
+      this.querySelector('.product__sticky-variant').innerHTML = title.innerHTML;
+    }
   }
 
   setUnavailable() {
