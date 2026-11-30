@@ -1,0 +1,136 @@
+{% assign line_number = item.index | plus: 1 %}
+
+<div id="CartDrawer-Item-{{ line_number }}" class="cart-item">
+  <a href="{{ item.url }}" class="cart-item__media" tabindex="-1" aria-hidden="true">
+    {% if item.image %}
+      {{ item.image | image_url: width: 300 | image_tag: class: 'cart-item__image', loading: 'lazy' }}
+    {% endif %}
+  </a>
+
+  <div class="cart-item__details">
+    <div class="cart-item__heading">
+      <div class="cart-item__text">
+        <a href="{{ item.url }}" class="cart-item__title">{{ item.product.title | escape }}</a>
+        {% unless item.product.has_only_default_variant %}
+          <p class="cart-item__subtitle">{{ item.variant.title }}</p>
+        {% endunless %}
+      </div>
+      <cart-remove-button data-index="{{ line_number }}">
+        <button class="cart-item__remove-button" aria-label="Remove {{ item.product.title | escape }}">
+          {{ 'icon-trash.svg' | inline_asset_content }}
+        </button>
+      </cart-remove-button>
+    </div>
+
+    <div class="cart-item__footer">
+      <cart-quantity data-index="{{ line_number }}">
+        <button class="cart-quantity__minus" aria-label="Decrease quantity">{{ 'icon-minus.svg' | inline_asset_content }}</button>
+        <input
+          id="cart-quantity__input-{{ line_number }}"
+          class="cart-quantity__input"
+          type="number"
+          min="0"
+          {% if item.variant.quantity_rule.max != null %}max="{{ item.variant.quantity_rule.max }}"{% endif %}
+          value="{{ item.quantity }}"
+          aria-label="Quantity"
+        >
+        <button class="cart-quantity__plus" aria-label="Increase quantity">{{ 'icon-plus.svg' | inline_asset_content }}</button>
+      </cart-quantity>
+      <span class="cart-item__price">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .cart-item {
+    display: flex;
+    gap: 1.125rem;
+  }
+  .cart-item__media {
+    flex: 0 0 8.5rem;
+    aspect-ratio: 136 / 141;
+    overflow: hidden;
+  }
+  .cart-item__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .cart-item__details {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+  .cart-item__heading,
+  .cart-item__footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+  .cart-item__footer {
+    align-items: flex-end;
+  }
+  .cart-item__text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .cart-item__title {
+    font-size: 1.125rem;
+    line-height: 128%;
+    letter-spacing: -0.03em;
+  }
+  .cart-item__subtitle {
+    color: var(--brown-70);
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+  .cart-item__remove-button {
+    flex: 0 0 auto;
+    cursor: pointer;
+  }
+  .cart-item__price {
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+
+  cart-quantity {
+    display: flex;
+    align-items: center;
+    width: 7.75rem;
+    height: 2.5rem;
+    background-color: var(--white);
+  }
+  .cart-quantity__minus,
+  .cart-quantity__plus {
+    flex: 0 0 2.5rem;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .cart-quantity__input {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--brown);
+    font-size: 0.8125rem;
+    text-align: center;
+    -moz-appearance: textfield;
+  }
+  .cart-quantity__input::-webkit-outer-spin-button,
+  .cart-quantity__input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .cart-quantity__input:focus-visible {
+    outline: none;
+  }
+{% endstylesheet %}
