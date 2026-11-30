@@ -1,0 +1,149 @@
+{% assign labels = section.settings.labels | newline_to_br | split: '<br />' %}
+
+<div class="setup-compare" style="--setup-count: {{ section.blocks.size }}; --setup-rows: {{ labels.size | plus: 3 }};">
+  <div class="setup-compare__column">
+    <div class="setup-compare__intro">
+      <p class="setup-compare__eyebrow">{{ section.settings.eyebrow }}</p>
+      <h2 class="setup-compare__heading">{{ section.settings.heading }}</h2>
+    </div>
+    {% for label in labels %}
+      <p class="setup-compare__row setup-compare__label">{{ label }}</p>
+    {% endfor %}
+  </div>
+
+  {% for block in section.blocks %}
+    {% assign values = block.settings.values | newline_to_br | split: '<br />' %}
+    <div class="setup-compare__column setup-compare__tile{% if block.settings.selected %} selected{% endif %}" {{ block.shopify_attributes }}>
+      <div class="setup-compare__media">
+        {% if block.settings.image != blank %}
+          {{ block.settings.image | image_url: width: 760 | image_tag: loading: 'lazy' }}
+        {% endif %}
+      </div>
+      <h3 class="setup-compare__title">{{ block.settings.title }}</h3>
+      {% for value in values %}
+        <p class="setup-compare__row">{{ value }}</p>
+      {% endfor %}
+      <a class="setup-compare__link" href="{{ block.settings.link }}">
+        {% if block.settings.selected %}Selected{% else %}Select This Set Up{% endif %}
+      </a>
+    </div>
+  {% endfor %}
+</div>
+
+{% stylesheet %}
+  .setup-compare {
+    display: grid;
+    grid-template-columns: 8rem repeat(var(--setup-count), 16rem);
+    grid-template-rows: repeat(var(--setup-rows), auto);
+    column-gap: 1.25rem;
+    padding: 3.125rem 0.875rem;
+    overflow-x: auto;
+    color: var(--brown);
+    letter-spacing: 0.01em;
+  }
+  @media screen and (min-width: 990px) {
+    .setup-compare {
+      grid-template-columns: 16.0625rem repeat(var(--setup-count), minmax(0, 1fr));
+      padding: 0 var(--page-gutter);
+    }
+  }
+
+  .setup-compare__column {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    padding: 0.75rem;
+    border: 1px solid transparent;
+  }
+  .setup-compare__column:first-child {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .setup-compare__tile.selected {
+    border-color: var(--brown);
+    background-color: var(--eggshell);
+  }
+
+  .setup-compare__intro {
+    grid-row: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+  }
+  .setup-compare__eyebrow,
+  .setup-compare__label {
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 145%;
+  }
+  .setup-compare__heading {
+    max-width: 14rem;
+    font-weight: 400;
+    font-size: 1.75rem;
+    line-height: 128%;
+    letter-spacing: -0.03em;
+  }
+
+  .setup-compare__media {
+    aspect-ratio: 379 / 288;
+    margin-bottom: 1.25rem;
+  }
+  .setup-compare__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .setup-compare__title {
+    padding-bottom: 0.75rem;
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 128%;
+    letter-spacing: -0.03em;
+  }
+  .setup-compare__row {
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--brown-10);
+    border-bottom: 1px solid var(--brown-10);
+    margin-bottom: -1px;
+    font-size: 0.8125rem;
+    line-height: 145%;
+  }
+  .setup-compare__link {
+    padding-top: 1.25rem;
+    text-align: right;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    line-height: 145%;
+    text-decoration: underline;
+  }
+  .setup-compare__tile.selected .setup-compare__link {
+    color: var(--brown-70);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Setup Compare",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "textarea", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "labels", "label": "Row labels", "info": "One per line" }
+  ],
+  "blocks": [
+    {
+      "type": "setup",
+      "name": "Setup",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "values", "label": "Values", "info": "One per line, in the same order as the row labels" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "selected", "label": "Show as selected", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Setup Compare" }]
+}
+{% endschema %}

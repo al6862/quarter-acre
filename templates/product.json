@@ -332,6 +332,56 @@
         "theirs_label": "Ordinary exterior plywood"
       }
     },
+    "setup_compare_runs": {
+      "type": "setup-compare",
+      "blocks": {
+        "setup_standard": {
+          "type": "setup",
+          "settings": {
+            "image": "shopify://shop_images/run.png",
+            "title": "Standard Run",
+            "values": "A good starting point for most flocks\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
+            "link": "",
+            "selected": true
+          }
+        },
+        "setup_no_run": {
+          "type": "setup",
+          "settings": {
+            "image": "shopify://shop_images/run.png",
+            "title": "No Run",
+            "values": "Free-ranging hens or a run you already have\n4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
+            "link": "",
+            "selected": false
+          }
+        },
+        "setup_extended": {
+          "type": "setup",
+          "settings": {
+            "image": "shopify://shop_images/run.png",
+            "title": "Extended Run",
+            "values": "Bigger flocks or more room to roam\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
+            "link": "",
+            "selected": false
+          }
+        }
+      },
+      "block_order": [
+        "setup_standard",
+        "setup_no_run",
+        "setup_extended"
+      ],
+      "settings": {
+        "eyebrow": "Built for Your Flock",
+        "heading": "Choose the run that fits your chickens, your space, and how you keep them.",
+        "labels": "Best for\nFlock size\nCoop floor\nRun floor\nTotal floor\nRun length\nOverall length\nWidth x height\nPrice"
+      }
+    },
+    "divider_eAE3nY": {
+      "type": "divider",
+      "name": "Divider",
+      "settings": {}
+    },
     "product_sticky_nav_k4hKeG": {
       "type": "product-sticky-nav",
       "name": "Product Sticky Nav",
@@ -631,11 +681,6 @@
         "left_content": "<p>@Quarter.acre</p>",
         "right_content": "<p><a href=\"https://www.instagram.com/\" title=\"https://www.instagram.com/\">Follow</a></p>"
       }
-    },
-    "divider_eAE3nY": {
-      "type": "divider",
-      "name": "Divider",
-      "settings": {}
     }
   },
   "order": [
@@ -647,6 +692,7 @@
     "material_cards_main",
     "divider_3VB4yM",
     "comparison_plywood",
+    "setup_compare_runs",
     "divider_eAE3nY",
     "product_sticky_nav_k4hKeG",
     "split_media_content_QR4QAX",
