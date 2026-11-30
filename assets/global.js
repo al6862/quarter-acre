@@ -337,34 +337,6 @@ class FAQElement extends HTMLElement {
 
 customElements.define('faq-element', FAQElement);
 
-class StickyNav extends HTMLElement {
-  constructor() {
-    super();
-  }
-
-  connectedCallback() {
-    this.bindedHandleObserve = this.handleObserve.bind(this);
-    const options = {
-      rootMargin: "-54px 0px 0px 0px",
-    };
-
-    const observer = new IntersectionObserver(this.bindedHandleObserve, options);
-    observer.observe(document.querySelector('.main-product'));
-  }
-
-  handleObserve(entries) {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        this.classList.remove('active');
-      } else {
-        this.classList.add('active');
-      }
-    });
-  }
-}
-
-customElements.define('sticky-nav', StickyNav);
-
 class IncludeRunModal extends HTMLElement {
   constructor() {
     super();
