@@ -23,7 +23,7 @@
         "option_detail_include_run": {
           "type": "option_detail",
           "settings": {
-            "value": "Include Run",
+            "value": "Standard Run",
             "description": "7.4 ft of extra room to roam",
             "included": "The A-Frame Coop\nThe Run"
           }
