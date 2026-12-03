@@ -12,6 +12,14 @@
     "main": {
       "type": "product",
       "blocks": {
+        "option_detail_4qN9ab": {
+          "type": "option_detail",
+          "settings": {
+            "value": "Extended Run",
+            "description": "9.2 ft for bigger flocks",
+            "included": "The A-Frame Coop\nThe Run\nThe Run Extender"
+          }
+        },
         "option_detail_include_run": {
           "type": "option_detail",
           "settings": {
@@ -75,6 +83,7 @@
         }
       },
       "block_order": [
+        "option_detail_4qN9ab",
         "option_detail_include_run",
         "option_detail_no_run",
         "fact_setup",
@@ -377,8 +386,8 @@
           "settings": {
             "image": "shopify://shop_images/run.png",
             "title": "Standard Run",
-            "values": "A good starting point for most flocks\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
             "subtitle": "7.4 ft of extra room to roam",
+            "values": "A good starting point for most flocks\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
             "option_value": "Include Run"
           }
         },
@@ -387,8 +396,8 @@
           "settings": {
             "image": "shopify://shop_images/run.png",
             "title": "No Run",
-            "values": "Free-ranging hens or a run you already have\n4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
             "subtitle": "For free-ranging hens or an existing run",
+            "values": "Free-ranging hens or a run you already have\n4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
             "option_value": "No Run"
           }
         },
@@ -397,8 +406,8 @@
           "settings": {
             "image": "shopify://shop_images/run.png",
             "title": "Extended Run",
-            "values": "Bigger flocks or more room to roam\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
             "subtitle": "9.2 ft for bigger flocks",
+            "values": "Bigger flocks or more room to roam\nSleeps 4–6 hens or 6–9 bantams\nAbout 9 sq ft\nNo run\nAbout 9 sq ft\nNo run\n43 in / 109 cm\n40 × 39 in\n$995",
             "option_value": ""
           }
         }
@@ -476,7 +485,8 @@
         "eyebrow": "From an early tester",
         "heading": "“It arrived beautifully designed, but what really sold us was how easy it was to make it our own. Painting it to match our house made it feel less like a farm product and more like part of our home.”",
         "text": "<p>Leila, Copake NY</p>",
-        "image_position": "left"
+        "image_position": "left",
+        "mobile_layout": "image-first"
       }
     },
     "divider_product_7": {
