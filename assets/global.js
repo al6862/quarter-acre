@@ -638,7 +638,7 @@ class AccordionGroup extends HTMLElement {
       const details = summary.parentElement;
       if (details.open) {
         details.classList.remove('expanded');
-        details.querySelector('.product__accordion-body').addEventListener('transitionend', () => {
+        summary.nextElementSibling.addEventListener('transitionend', () => {
           details.open = false;
         }, { once: true });
       } else {

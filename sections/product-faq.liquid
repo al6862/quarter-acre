@@ -1,21 +1,21 @@
 <div class="product-faq">
   <p class="product-faq__label">{{ section.settings.label }}</p>
-  <div class="product-faq__list">
+  <accordion-group class="product-faq__list">
     {% for block in section.blocks %}
-      <details class="product-faq__item" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
+      <details class="product-faq__item{% if forloop.first %} expanded{% endif %}" {% if forloop.first %}open{% endif %} {{ block.shopify_attributes }}>
         <summary class="product-faq__question">
           {{ block.settings.question }}
           <span class="product-faq__icon" aria-hidden="true">{{ 'icon-accordion-plus.svg' | inline_asset_content }}</span>
         </summary>
-        {% if block.settings.answer != blank %}
+        <div class="product-faq__answer-body"><div>
           <div class="product-faq__answer rte">{{ block.settings.answer }}</div>
-        {% endif %}
+        </div></div>
       </details>
     {% endfor %}
     {% if section.settings.footer != blank %}
       <div class="product-faq__footer rte">{{ section.settings.footer }}</div>
     {% endif %}
-  </div>
+  </accordion-group>
 </div>
 
 {% stylesheet %}
@@ -51,6 +51,7 @@
     }
   }
   .product-faq__list {
+    display: block;
     flex: 1 1 0;
   }
   @media screen and (max-width: 989px) {
@@ -68,8 +69,10 @@
     padding: 1.25rem 0;
     border-bottom: 1px solid var(--brown-10);
   }
-  .product-faq__item:first-child {
-    padding-top: 0;
+  @media screen and (min-width: 990px) {
+    .product-faq__item:first-child {
+      padding-top: 0;
+    }
   }
   .product-faq__question {
     display: flex;
@@ -93,7 +96,7 @@
   .product-faq__icon svg {
     transition: transform 300ms ease-out;
   }
-  .product-faq__item[open] .product-faq__icon svg {
+  .product-faq__item.expanded .product-faq__icon svg {
     transform: rotate(45deg);
   }
   .product-faq__answer,
@@ -101,6 +104,18 @@
     color: var(--brown-70);
     font-size: 0.8125rem;
     line-height: 145%;
+  }
+  .product-faq__answer-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 300ms ease-out;
+  }
+  .product-faq__answer-body > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .product-faq__item.expanded .product-faq__answer-body {
+    grid-template-rows: 1fr;
   }
   .product-faq__answer {
     max-width: 64.1875rem;
