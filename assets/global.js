@@ -627,3 +627,26 @@ class StickyCta extends HTMLElement {
 }
 
 customElements.define('sticky-cta', StickyCta);
+
+class AccordionGroup extends HTMLElement {
+  constructor() {
+    super();
+    this.addEventListener('click', (event) => {
+      const summary = event.target.closest('summary');
+      if (!summary) return;
+      event.preventDefault();
+      const details = summary.parentElement;
+      if (details.open) {
+        details.classList.remove('expanded');
+        details.querySelector('.product__accordion-body').addEventListener('transitionend', () => {
+          details.open = false;
+        }, { once: true });
+      } else {
+        details.open = true;
+        requestAnimationFrame(() => details.classList.add('expanded'));
+      }
+    });
+  }
+}
+
+customElements.define('accordion-group', AccordionGroup);

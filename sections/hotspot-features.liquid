@@ -25,7 +25,7 @@
       {{ back_image | image_url: width: 1400 | image_tag: class: 'hotspot-features__image', data-view: 'back', loading: 'lazy', sizes: '(min-width: 990px) 48vw, 100vw' }}
     {% endif %}
     {% for i in (1..hotspot_count) %}
-      <button class="hotspot-features__hotspot{% if i == 1 %} active{% endif %}" data-feature="{{ i }}" data-view="front" aria-label="Show feature {{ i }}">{{ i }}</button>
+      <button class="hotspot-features__hotspot{% if i == 1 %} active{% endif %}" data-feature="{{ i }}" data-view="front" aria-label="Show feature {{ i }}"><span class="hotspot-features__digit">{{ i }}</span></button>
     {% endfor %}
     {% if back_image != blank %}
       <div class="hotspot-features__toggle">
@@ -39,7 +39,7 @@
     {% for block in section.blocks %}
       <li class="hotspot-features__item" {{ block.shopify_attributes }}>
         <button class="hotspot-features__item-heading{% if forloop.first %} active{% endif %}" data-feature="{{ forloop.index }}">
-          <span class="hotspot-features__number">{{ forloop.index }}</span>
+          <span class="hotspot-features__number"><span class="hotspot-features__digit">{{ forloop.index }}</span></span>
           {{ block.settings.title }}
         </button>
         {% if block.settings.text != blank %}
@@ -121,7 +121,7 @@
     padding: 0.5rem 0;
     color: var(--brown-70);
     font-weight: 500;
-    font-size: 0.8125rem;
+    font-size: 13px;
     line-height: 145%;
     letter-spacing: 0.01em;
     cursor: pointer;
@@ -147,6 +147,17 @@
     font-size: 0.8125rem;
     line-height: 145%;
   }
+  @media screen and (max-width: 989px) {
+    .hotspot-features__hotspot,
+    .hotspot-features__number {
+      width: 1.6875rem;
+      height: 1.6875rem;
+      font-size: 1.21875rem;
+    }
+  }
+  .hotspot-features__digit {
+    translate: 0 1px;
+  }
   .hotspot-features__hotspot {
     position: absolute;
     background-color: var(--white);
@@ -169,7 +180,7 @@
     top: 46.5%;
   }
   .hotspot-features__number {
-    flex: 0 0 1.5rem;
+    flex-shrink: 0;
     background-color: var(--eggshell);
   }
   .hotspot-features__hotspot.active,

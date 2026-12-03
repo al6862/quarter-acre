@@ -260,15 +260,16 @@
       <div class="product__description rte desktop-hidden">{{ product.description }}</div>
     {% endif %}
 
-    <div class="product__accordions">
+    <accordion-group class="product__accordions">
       {% for block in section.blocks %}
         {% case block.type %}
           {% when 'materials' %}
-            <details class="product__accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+            <details class="product__accordion{% if block.settings.open %} expanded{% endif %}" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
               <summary class="product__accordion-heading">
                 {{ block.settings.title }}
                 <span class="product__accordion-icon" aria-hidden="true">{{ 'icon-accordion-plus.svg' | inline_asset_content }}</span>
               </summary>
+              <div class="product__accordion-body"><div>
               <ul class="product__materials">
                 {% if block.settings.frame != blank %}
                   <li><span class="product__material-icon" aria-hidden="true">{{ 'icon-material-hemlock.svg' | inline_asset_content }}</span>{{ block.settings.frame }}</li>
@@ -289,18 +290,21 @@
                   </li>
                 {% endif %}
               </ul>
+              </div></div>
             </details>
           {% when 'accordion' %}
-            <details class="product__accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+            <details class="product__accordion{% if block.settings.open %} expanded{% endif %}" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
               <summary class="product__accordion-heading">
                 {{ block.settings.title }}
                 <span class="product__accordion-icon" aria-hidden="true">{{ 'icon-accordion-plus.svg' | inline_asset_content }}</span>
               </summary>
-              <div class="product__accordion-content rte">{{ block.settings.content }}</div>
+              <div class="product__accordion-body"><div>
+                <div class="product__accordion-content rte">{{ block.settings.content }}</div>
+              </div></div>
             </details>
         {% endcase %}
       {% endfor %}
-    </div>
+    </accordion-group>
   </div>
   <sticky-cta class="product__sticky">
     <div class="product__sticky-info">
@@ -349,6 +353,8 @@
   }
   @media screen and (min-width: 990px) {
     .product__gallery {
+      position: sticky;
+      top: var(--header-height);
       gap: 1.25rem;
       padding: 0;
     }
@@ -360,7 +366,8 @@
   }
   @media screen and (min-width: 990px) {
     .product__featured-media-container {
-      aspect-ratio: 720 / 808;
+      aspect-ratio: auto;
+      height: min(50vw * 808 / 720, 100vh - var(--header-height) - 8.625rem);
     }
   }
   .product__slide {
@@ -740,6 +747,21 @@
     border-top: 1px solid var(--brown-10);
     padding: 1.25rem 0;
   }
+  .product__accordions {
+    display: block;
+  }
+  .product__accordion-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 300ms ease-out;
+  }
+  .product__accordion-body > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .product__accordion.expanded .product__accordion-body {
+    grid-template-rows: 1fr;
+  }
   .product__accordion:last-child {
     border-bottom: 1px solid var(--brown-10);
   }
@@ -768,7 +790,7 @@
   .product__accordion-icon svg {
     transition: transform 300ms ease-out;
   }
-  .product__accordion[open] .product__accordion-icon svg {
+  .product__accordion.expanded .product__accordion-icon svg {
     transform: rotate(45deg);
   }
   .product__accordion-content,
