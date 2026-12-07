@@ -37,14 +37,17 @@
                 {% endif %}
                 {% assign card_image = variant.featured_image | default: card_product.featured_image %}
 
-                <div class="product-card" {{ block.shopify_attributes }}>
-                    <a href="{{ variant.url }}" class="product-card__media">
-                        {% if card_image %}
+                <a href="{{ variant.url }}" class="product-card" {{ block.shopify_attributes }}>
+                    <div class="product-card__media">
+                         {% if card_image %}
                             {{ card_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw' }}
-                        {% endif %}
-                    </a>
+                         {% endif %}
+                         {% if block.settings.hover_image != blank %}
+                            {{ block.settings.hover_image | image_url: width: 800 | image_tag: class: 'product-card__hover-image', loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw' }}
+                         {% endif %}
+                    </div>
                     <div class="product-card__info">
-                        <a href="{{ variant.url }}" class="product-card__title">{{ block.settings.title | default: card_product.title }}</a>
+                        <p class="product-card__title">{{ block.settings.title | default: card_product.title }}</p>
                         {% if block.settings.tagline != blank %}
                             <p class="product-card__tagline">{{ block.settings.tagline }}</p>
                         {% endif %}
@@ -57,15 +60,15 @@
                         </p>
 
                     </div>
-                    <a href="{{ variant.url }}" class="button button--outline product-card__button">
+                    <span class="button button--outline product-card__button">
                         <span>{{ section.settings.button_label }}</span>
                          <span class="product-card__button-dot" aria-hidden="true"></span>
                         <span>{{ variant.price | money_without_trailing_zeros }}</span>
                         {% if variant.compare_at_price > variant.price %}
                             <s class="product-card__compare-price">{{ variant.compare_at_price | money_without_trailing_zeros }}</s>
                         {% endif %}
-                    </a>
-                </div>
+                    </span>
+                </a>
             {% endif %}
         {% endfor %}
 
@@ -131,12 +134,30 @@
         display: block;
         overflow: hidden;
         aspect-ratio: 187 / 210;
+        position: relative;
     }
     .product-card__media img {
         width: 100%;
         height: 100%;
         object-fit: cover;
     }
+
+    .product-card__hover-image {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 300ms ease-out;
+    }
+
+    .product-card:hover .product-card__hover-image {
+        opacity: 1;
+    }
+    .product-card:hover .product-card__button {
+        border-color: var(--light-brown);
+        background-color: var(--light-brown);
+        color: var(--white);
+    }
+
     .product-card__info {
         flex-grow: 1;
         display: flex;
@@ -273,7 +294,7 @@
         { "type": "text", "id": "compare_heading", "label": "Heading", "default": "Not sure which setup?" },
         { "type": "textarea", "id": "compare_text", "label": "Text" },
         { "type": "text", "id": "compare_button_text", "label": "Button text", "default": "Compare Setups" },
-        { "type": "url", "id": "compare_button_url", "label": "Button URL" }
+        { "type": "url", "id": "compare_button_url", "label": "Button URL" },
     ],
     "blocks": [
         {
@@ -284,7 +305,9 @@
                 { "type": "product", "id": "product", "label": "Product" },
                 { "type": "text", "id": "variant_title", "label": "Variant", "info": "Variant name from Shopify admin (leave blank for default variant)."},
                 { "type": "text", "id": "title", "label": "Card title", "info": "Leave blank to use the product title." },
-                { "type": "text", "id": "tagline", "label": "TagLine"}
+                { "type": "text", "id": "tagline", "label": "Tag line"},
+                { "type": "image_picker", "id": "hover_image", "label": "Hover image"}
+
             ]
         }
     ],
