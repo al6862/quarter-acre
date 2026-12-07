@@ -30,7 +30,8 @@
             "product": "the-chicken-coop",
             "variant_title": "No Run",
             "title": "The Chicken Coop",
-            "tagline": "For owners without a fenced yard"
+            "tagline": "For owners without a fenced yard",
+            "hover_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6.png"
           }
         },
         "product_kjapGR": {
@@ -39,7 +40,8 @@
             "product": "the-chicken-coop",
             "variant_title": "Include Run",
             "title": "The Run",
-            "tagline": "For owners without a fenced yard"
+            "tagline": "For owners without a fenced yard",
+            "hover_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6.png"
           }
         },
         "product_p4fenk": {
@@ -48,7 +50,8 @@
             "product": "the-run-extender",
             "variant_title": "",
             "title": "The Run Extender",
-            "tagline": "For owners without a fenced yard"
+            "tagline": "For owners without a fenced yard",
+            "hover_image": "shopify://shop_images/original_1997ecc3cf0d0edc8b383b93cfad3fa2_6.png"
           }
         }
       },
@@ -261,7 +264,7 @@
       "name": "Media Gallery",
       "settings": {
         "left_content": "<p>@Quarter.acre</p>",
-        "right_content": "<p>Follow</p>"
+        "right_content": "<p><a href=\"https://www.instagram.com/quarter.acre/\" target=\"_blank\" title=\"https://www.instagram.com/quarter.acre/\">Follow</a></p>"
       }
     }
   },

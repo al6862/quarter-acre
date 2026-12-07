@@ -274,3 +274,10 @@ button[type="button"]:hover, .button:hover {
     display: none;
   }
 }
+
+scroll-row [data-action] {
+  transition: opacity 300ms ease-out;
+}
+scroll-row [data-action].disabled {
+  opacity: 0.4;
+}

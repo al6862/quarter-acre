@@ -25,21 +25,21 @@
           "type": "social_link",
           "settings": {
             "text": "@quarteracres",
-            "url": "https://www.instagram.com/human.nyc"
+            "url": "https://www.instagram.com/quarter.acre/"
           }
         },
         "text_col_8Ymxrh": {
           "type": "text_col",
           "settings": {
-            "first_row_content": "<p>Roscoe Motel</p><p>2054 Old Route 17, <br/>Roscoe, NY 12776</p>",
-            "second_row_content": "<p><a href=\"/products/the-chicken-coop\" title=\"The Chicken Coop\">Learn More</a></p>"
+            "first_row_content": "<p>Roscoe Motel</p><p>2054 Old Route 17,&nbsp;<br/>Roscoe, NY 12776</p>",
+            "second_row_content": "<p><a href=\"https://www.instagram.com/allarewelcomeatroscoemotel/?hl=en\" target=\"_blank\" title=\"https://www.instagram.com/allarewelcomeatroscoemotel/?hl=en\">Learn More</a></p>"
           }
         },
         "text_col_qnacC4": {
           "type": "text_col",
           "settings": {
-            "first_row_content": "<p>The Little Store</p><p>64 Stewart Avenue, <br/>Roscoe, NY 12776</p>",
-            "second_row_content": "<p><a href=\"/products/the-chicken-coop\" title=\"The Chicken Coop\">Book an Appointment</a></p>"
+            "first_row_content": "<p>The Little Store</p><p>64 Stewart Avenue,&nbsp;<br/>Roscoe, NY 12776</p>",
+            "second_row_content": "<p><a href=\"mailto:hello@quarteracres.com\" target=\"_blank\" title=\"mailto:hello@quarteracres.com\">Book an Appointment</a></p>"
           }
         },
         "menu_iiqqyC": {

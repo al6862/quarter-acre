@@ -1,6 +1,6 @@
 {% assign row_labels = section.settings.labels | newline_to_br | split: '<br />' %}
 
-<scroll-row class="setup-compare">
+<scroll-row class="setup-compare" id="compare-setups">
   <div class="setup-compare__intro">
     <p class="setup-compare__eyebrow">{{ section.settings.eyebrow }}</p>
     <h2 class="setup-compare__heading">{{ section.settings.heading }}</h2>
@@ -65,6 +65,7 @@
     padding: 3.125rem 0;
     color: var(--brown);
     letter-spacing: 0.01em;
+    scroll-margin-top: var(--header-height);
   }
   @media screen and (min-width: 990px) {
     .setup-compare {
