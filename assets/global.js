@@ -572,6 +572,15 @@ class ScrollRow extends HTMLElement {
       const direction = button.dataset.action === 'next' ? 1 : -1;
       track.scrollBy({ left: direction * item.offsetWidth, behavior: 'smooth' });
     });
+
+    const track = this.querySelector('[data-track]');
+    const nextButton = this.querySelector('[data-action="next"]');
+    const updateNextButton = () => {
+      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+      nextButton?.classList.toggle('disabled', atEnd);
+    };
+    track.addEventListener('scroll', updateNextButton);
+    updateNextButton();
   }
 }
 
