@@ -264,7 +264,7 @@
       "name": "Media Gallery",
       "settings": {
         "left_content": "<p>@Quarter.acre</p>",
-        "right_content": "<p>Follow</p>"
+        "right_content": "<p><a href=\"https://www.instagram.com/quarter.acre/\" target=\"_blank\" title=\"https://www.instagram.com/quarter.acre/\">Follow</a></p>"
       }
     }
   },
